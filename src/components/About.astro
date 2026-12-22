@@ -1,0 +1,40 @@
+<section id="about" class="wrap section">
+  <!-- TODO: replace with a real photo (4:5) -->
+  <div class="photo">Photo of Simon</div>
+  <div class="text">
+    <h2>Hands-on, from audit to fix</h2>
+    <p>I'm Simon Davies, founder of MODE. You work with me directly: no account managers, no handoffs to juniors.</p>
+    <ul>
+      <li>18 years as a developer, 10 of them freelance</li>
+      <li>Investigated and cleaned up compromised Craft sites</li>
+      <li>Hardened production servers behind Cloudflare and load balancers</li>
+      <li>Built the ticketing system for Birmingham Museums Trust</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  section { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .photo {
+    display: flex;
+    flex: 1 1 320px;
+    align-items: center;
+    justify-content: center;
+    max-width: 420px;
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
+    background: var(--slot);
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .text { flex: 999 1 480px; min-width: 0; }
+  p { margin-top: 18px; color: var(--text); font-size: 18px; }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+    padding-left: 20px;
+    font-size: 17px;
+  }
+</style>

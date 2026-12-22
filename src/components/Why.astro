@@ -1,0 +1,23 @@
+---
+const reasons = [
+  { title: 'Craft 4 is out of support', text: 'Craft 4 stopped getting security fixes on 30 April 2026, and Craft 3 two years before that. Sites still on them are exposed to every new flaw.' },
+  { title: 'Craft 5 has had a busy year', text: 'Several critical vulnerabilities were fixed in 2026. Patching fast matters, because attackers now use AI tools to exploit known holes sooner.' },
+  { title: 'Most attacks need a login', text: "Stale accounts, weak passwords and risky production settings are the real way in. Fixing those is hardening, and updates don't do it." },
+];
+---
+<section class="band">
+  <div class="wrap">
+    <h2>Plugin updates alone don't keep a Craft site safe.</h2>
+    <div class="row">
+      {reasons.map(({ title, text }) => <div class="reason"><h3>{title}</h3><p>{text}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  h2 { max-width: 760px; line-height: 1.1; }
+  .row { margin-top: 44px; }
+  .reason { flex: 1 1 300px; min-width: 0; padding-top: 20px; border-top: 3px solid var(--ink); }
+  h3 { margin-bottom: 10px; font-size: 22px; }
+  p { color: var(--text); }
+</style>

@@ -1,0 +1,26 @@
+---
+const steps = [
+  { title: 'Audit', text: 'A fixed-price review of your Craft install, users, config and server. You get a plain-English report within 5 working days.' },
+  { title: 'Harden', text: 'We fix what the audit finds, starting with the highest risk: settings, accounts, headers, firewall rules and backups.' },
+  { title: 'Care', text: 'Monthly updates, fast critical patches, monitoring and a report you can share with your board or insurer.' },
+];
+---
+<section id="how" class="wrap section">
+  <h2>How it works</h2>
+  <ol class="row">
+    {steps.map(({ title, text }, i) => (
+      <li class="card">
+        <p class="number">0{i + 1}</p>
+        <h3>{title}</h3>
+        <p class="text">{text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  ol { margin-top: 44px; padding: 0; list-style: none; }
+  .number { color: var(--accent); font-family: var(--display); font-size: 44px; font-weight: 700; }
+  h3 { margin: 12px 0 8px; font-size: 24px; }
+  .text { color: var(--text); }
+</style>

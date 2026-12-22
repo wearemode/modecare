@@ -1,0 +1,51 @@
+---
+const links = [
+  { href: '#how', label: 'How it works' },
+  { href: '#audit', label: 'The audit' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#about', label: 'About' },
+];
+---
+<header class="wrap">
+  <a class="logo" href="#top"><span class="mode">MODE</span><span class="care">Care</span></a>
+  <nav aria-label="Main">
+    {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+    <a class="book" href="#book">Book an audit</a>
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 32px;
+  }
+  a { text-decoration: none; }
+  .logo {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    font-family: var(--display);
+    font-size: 24px;
+  }
+  .mode { font-weight: 700; letter-spacing: 0.04em; }
+  .care { font-weight: 500; color: var(--accent); }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    font-size: 15px;
+  }
+  .book {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .book:hover { background: var(--accent); color: var(--white); }
+</style>

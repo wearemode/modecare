@@ -1,0 +1,47 @@
+<section id="book" class="wrap section">
+  <div class="intro">
+    <h2>Find out where your site stands.</h2>
+    <p>Book a £595 audit, or ask for a free 15-minute call first. We'll reply within one working day.</p>
+  </div>
+  <!-- TODO: the form doesn't send anywhere yet. Give it a destination, then make the button type="submit". -->
+  <form>
+    <label>Name<input type="text" name="name" autocomplete="name" /></label>
+    <label>Email<input type="email" name="email" autocomplete="email" /></label>
+    <label>Website address<input type="url" name="website" autocomplete="url" /></label>
+    <label>Craft version (if you know it)<select name="craft_version">
+      <option>Not sure</option>
+      <option>Craft 5</option>
+      <option>Craft 4</option>
+      <option>Craft 3 or older</option>
+    </select></label>
+    <button class="button" type="button">Book my audit</button>
+  </form>
+</section>
+
+<style>
+  section { display: flex; flex-wrap: wrap; gap: 48px; }
+  .intro { flex: 1 1 380px; min-width: 0; }
+  h2 { font-size: clamp(32px, 4.5vw, 52px); line-height: 1.05; }
+  p { margin-top: 18px; color: var(--text); font-size: 18px; }
+  form {
+    display: flex;
+    flex: 1 1 440px;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 32px;
+    border-radius: 16px;
+    background: var(--white);
+  }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
+  input, select {
+    padding: 12px 14px;
+    border: 1.5px solid var(--field);
+    border-radius: 8px;
+    background: var(--white);
+    font: inherit;
+    font-weight: 400;
+  }
+  button { padding: 16px; border: 0; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
+</style>

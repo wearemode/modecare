@@ -1,0 +1,30 @@
+---
+const audiences = [
+  'Sites still on Craft 3 or 4',
+  'Charities and museums',
+  'Membership and public bodies',
+  'Sites whose developer has moved on',
+  'Craft Commerce shops',
+  'Agencies that build in Craft',
+];
+---
+<section class="band">
+  <div class="wrap">
+    <h2>Who it's for</h2>
+    <ul>{audiences.map((audience) => <li>{audience}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+    padding: 0;
+    list-style: none;
+    font-size: 17px;
+    font-weight: 500;
+  }
+  li { padding: 10px 18px; border: 1.5px solid var(--ink); border-radius: 999px; }
+</style>

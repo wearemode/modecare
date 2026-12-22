@@ -1,35 +1,31 @@
-# MODE Care — landing page: design reference
+# MODE Care
 
-This is a design mockup created in a visual design tool, exported as a
-standalone page. Treat it as a REFERENCE MOCKUP, not production code:
-the markup and inline styles carry the design's precise values — colors,
-font sizes, spacing, radii, shadows, layout — which an implementation
-should replicate faithfully in its own components and styling system
-rather than copy wholesale.
+Landing page for MODE Care, built with [Astro](https://astro.build) as a fully static site.
 
-## Contents
+## Develop
 
-- `index.html` — the artboard (a Design Component: an `<x-dc>`
-  template + a small logic class). The values to replicate live in its
-  inline `style="…"` attributes and the `<helmet><style>` block.
-- `support.js`, `vendor/` — what the page needs to run in a browser; not part
-  of the design.
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # outputs to dist/
+npm run preview  # serve the build locally
+```
 
-## Google Fonts
+## Deploy (Cloudflare Pages)
 
-Packed under `vendor/google-fonts/`, with their licenses in `LICENSES.txt` there: Inter, Space Grotesk.
+| Setting          | Value           |
+| ---------------- | --------------- |
+| Framework preset | Astro           |
+| Build command    | `npm run build` |
+| Output directory | `dist`          |
 
-Some linked fonts could not be included in this export, so they load only while
-online.
+The Node version comes from `.nvmrc`. Response headers are set in `public/_headers`.
 
-## Viewing
+To deploy from your machine instead: `npm run build && npx wrangler pages deploy dist`.
 
-Extract the .zip, then double-click `index.html`. What it links on the web
-loads only while online. Files ending in .jsx need a compiler from the web, so
-parts of the page built from them work only while online.
+## Layout
 
-Opened that way, the page shows the design as it was exported. If part of it
-stays blank, it may load module scripts, a script over 2 MB, or files of its
-own. To see those, or your own edits to these files, open it through a local
-web server: for example, run `python3 -I -m http.server --bind localhost` in
-this folder, open http://localhost:8000 and click `index.html`.
+- `src/pages/index.astro`: the page, one component per section
+- `src/components/`: sections, with their content and styles
+- `src/styles/global.css`: colours, type and shared styles
+- `design/`: the original design mockup, for reference only (not built or deployed)

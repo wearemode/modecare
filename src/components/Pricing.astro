@@ -1,0 +1,87 @@
+---
+const plans = [
+  {
+    name: 'Essentials',
+    price: '£149',
+    features: ['Monthly Craft and plugin updates', 'Critical patches within 72 hours', 'Uptime monitoring and offsite backups', 'Yearly admin account review', 'Monthly report', '1 hour of development time'],
+  },
+  {
+    name: 'Secure',
+    price: '£299',
+    popular: true,
+    features: ['Everything in Essentials', 'Critical patches within 24 hours', 'Firewall and Cloudflare rules managed', 'Quarterly security re-check', 'Quarterly admin account review', '2 hours of development time'],
+  },
+  {
+    name: 'Secure Plus',
+    price: '£599',
+    features: ['Everything in Secure', 'Critical patches the same day', 'Server hardening and management', 'Full yearly audit', 'Help with Cyber Essentials and insurance forms', '4 hours of development time'],
+  },
+];
+---
+<section id="pricing" class="wrap section">
+  <h2>Simple, fixed pricing</h2>
+  <div class="audit">
+    <div class="audit-text">
+      <h3>Security Audit · £595 one-off</h3>
+      <p>Report in 5 working days, plus a 30-minute walkthrough. The fee comes off your first three months of care.</p>
+    </div>
+    <a class="button" href="#book">Book an audit</a>
+  </div>
+  <div class="row">
+    {plans.map(({ name, price, popular, features }) => (
+      <div class:list={['card', { popular }]}>
+        {popular && <p class="flag">Most popular</p>}
+        <h3>{name}</h3>
+        <p class="price"><span class="amount">{price}</span><span class="per">{' / month'}</span></p>
+        <ul>{features.map((feature) => <li>{feature}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <p class="note">Upgrades from Craft 3 or 4, and emergency clean-ups, are quoted separately. Agencies: ask about white-label rates.</p>
+</section>
+
+<style>
+  .audit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 28px;
+    padding: 28px 32px;
+    border-radius: 16px;
+    background: var(--white);
+  }
+  .audit-text { flex: 1 1 420px; min-width: 0; }
+  .audit h3 { font-size: 24px; }
+  .audit p { margin-top: 6px; color: var(--text); }
+  .button { padding: 14px 22px; }
+
+  .row { margin-top: 24px; }
+  .card h3 { font-size: 22px; }
+  .price { margin-top: 10px; }
+  .amount { font-family: var(--display); font-size: 44px; font-weight: 700; }
+  .per { color: var(--muted); }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    padding-left: 20px;
+    color: var(--text);
+  }
+
+  .popular { background: var(--ink); }
+  .popular h3, .popular .amount { color: var(--white); }
+  .popular .per { color: var(--on-dark-text); }
+  .popular ul { color: var(--on-dark); }
+  .flag {
+    margin-bottom: 8px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .note { margin-top: 20px; color: var(--muted); font-size: 15px; }
+</style>
