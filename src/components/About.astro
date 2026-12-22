@@ -1,10 +1,12 @@
 ---
-import Inspector from './Inspector.astro';
+import { Image } from 'astro:assets';
+import photo from '../assets/simon-davies.jpg';
 ---
 <section id="about" class="about">
   <div class="wrap">
-    <!-- Swap this drawing for the photo of Simon when it's ready. -->
-    <div class="portrait"><Inspector /></div>
+    <div class="portrait">
+      <div class="frame"><Image src={photo} alt="Simon Davies, smiling, in a navy zip-neck jumper" width={512} height={512} quality={85} /></div>
+    </div>
     <div class="text">
       <h2>Hands-on, from audit to fix</h2>
       <p>I'm Simon Davies, founder of MODE. You work with me directly: no account managers, no handoffs to juniors.</p>
@@ -21,8 +23,10 @@ import Inspector from './Inspector.astro';
 <style>
   .about { background: var(--marigold); }
   .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 0 clamp(32px, 6vw, 96px); }
-  .portrait { display: grid; place-items: end center; min-height: 560px; overflow: hidden; margin-left: calc(var(--gutter) * -1); padding: 48px 40px 0; background: var(--vermilion); }
-  .portrait :global(svg) { width: min(330px, 74%); margin-bottom: -44px; }
+  .portrait { display: grid; place-items: center; min-height: 560px; margin-left: calc(var(--gutter) * -1); padding: 48px 40px; background: var(--vermilion); }
+  .frame { width: min(400px, 100%); border: 14px solid var(--white); border-bottom: 0; }
+  .frame::after { content: ''; display: block; height: 22px; margin-inline: -28px; background: var(--white); }
+  .frame img { display: block; width: 100%; height: auto; }
   .text { align-self: center; padding-block: var(--section); }
   p { margin-top: 20px; font-size: 21px; }
   ul { display: grid; gap: 12px; margin-top: 28px; }
@@ -30,7 +34,7 @@ import Inspector from './Inspector.astro';
   @media (max-width: 900px) {
     .wrap { grid-template-columns: 1fr; }
     .portrait { min-height: 0; margin-inline: calc(var(--gutter) * -1); }
-    .portrait :global(svg) { width: 200px; margin-bottom: -26px; }
+    .frame { width: min(300px, 100%); }
     .text { padding-block: 48px 72px; }
   }
 </style>

@@ -240,6 +240,9 @@ One white table with alternating pale rows. The recommended plan is a full navy 
 ### The Window
 A four-pane window with navy bars, a white sill and a diagonal shine at 20% opacity. The glass shows the rating. Used as a button, the shine strengthens on hover, the name is underlined, and the selected name sits on a marigold block.
 
+### The Portrait
+Simon's photo sits in the About section's vermilion panel as a window: a 14px white frame on a wider white sill, up to 400px wide (300px at 900px and below). The photo itself is unfiltered.
+
 ### The Inspector
 A small figure in a pale blue coat and cap, with blue gloves and marigold boots. He holds a clipboard, hammer or torch to suit the job. On pale blue regions he darkens by a step so he doesn't disappear: a mid-blue coat with navy gloves, trousers and boots.
 

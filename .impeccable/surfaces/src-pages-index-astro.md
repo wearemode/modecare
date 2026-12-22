@@ -8,7 +8,7 @@ related_targets: []
 # Landing page
 
 Mode: Persuade. Audience: non-technical site owner at a charity, museum or membership body. Action: ask for the free 15-minute call; the £595 audit is secondary. Forms post to HubSpot (portal 149836635, EU).
-Unresolved: HubSpot form ID, photo of Simon, client quotes, redacted report, privacy notice.
+Unresolved: client quotes, redacted report, privacy notice.
 
 ## Direction contract
 

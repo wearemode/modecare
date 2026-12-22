@@ -41,7 +41,7 @@ Security-led care from the person who does the work. Hardening (accounts, config
 
 ## Evidence on Hand
 - Simon Davies, founder: 18 years as a developer, 10 freelance; has cleaned up compromised Craft sites; has hardened production servers behind Cloudflare and load balancers; built the ticketing system for Birmingham Museums Trust.
-- Promised by the user, not yet supplied: a photo of Simon, client names or quotes, a redacted audit report. Mark their places clearly; never fabricate them.
+- Promised by the user, not yet supplied: client names or quotes, a redacted audit report. Mark their places clearly; never fabricate them.
 - Sample audit summary: illustrative, always labelled as an example.
 
 ## Product Principles
