@@ -1,4 +1,6 @@
 ---
+import { email } from '../content';
+
 interface Props { id: string; full?: boolean }
 const { id, full = false } = Astro.props;
 ---
@@ -25,9 +27,9 @@ const { id, full = false } = Astro.props;
         <option>Craft 3 or older</option>
       </select></label>
     )}
-    <p class="error" role="alert" data-error hidden>Sorry, that didn't send. Please try again in a few minutes.</p>
+    <p class="error" role="alert" data-error hidden>Sorry, that didn't send. Please try again, or email <a href={`mailto:${email}`}>{email}</a>.</p>
     <button type="submit" disabled>{full ? 'Send my request' : 'Ask for a free call'}</button>
-    <noscript><p>This form needs JavaScript turned on.</p></noscript>
+    <noscript><p>This form needs JavaScript turned on. You can email <a href={`mailto:${email}`}>{email}</a> instead.</p></noscript>
   </form>
   <div class="done" tabindex="-1" data-done hidden>
     <h2>Thank you. That's with us.</h2>

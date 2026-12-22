@@ -2,12 +2,14 @@
 import EnquiryForm from './EnquiryForm.astro';
 import Inspector from './Inspector.astro';
 import Window from './Window.astro';
+import { email } from '../content';
 ---
 <section id="book" class="book on-dark">
   <div class="wrap section">
     <div class="copy">
       <h2>Find out where your site stands.</h2>
       <p>Book a £595 audit, or ask for a free 15-minute call first. We'll reply within one working day.</p>
+      <p>Prefer email? Write to <a href={`mailto:${email}`}>{email}</a>.</p>
       <div class="night" aria-hidden="true">
         {[0, 1, 2].map(() => <Window rating="green" />)}
         <div class="who"><Inspector holding="torch" /></div>

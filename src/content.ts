@@ -1,3 +1,5 @@
+export const email = 'simon@wearemode.co';
+
 export type Rating = 'red' | 'amber' | 'green';
 
 export interface Check {
