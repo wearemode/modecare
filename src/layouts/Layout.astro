@@ -27,6 +27,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-KPQ969X9"></script>
+    <script>
+      import '../analytics';
+    </script>
   </head>
   <body>
     <slot />
