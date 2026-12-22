@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T13:13:51+00:00",
+  "title": "Design System: MODE Care",
+  "extensions": {
+    "colorMeta": {
+      "vermilion": {
+        "role": "primary",
+        "displayName": "Vermilion",
+        "canonical": "#c9371f",
+        "tonalRamp": [
+          "oklch(15.0% 0.070 32.0)",
+          "oklch(26.4% 0.123 32.0)",
+          "oklch(37.9% 0.177 32.0)",
+          "oklch(49.3% 0.187 32.0)",
+          "oklch(60.7% 0.187 32.0)",
+          "oklch(72.1% 0.173 32.0)",
+          "oklch(83.6% 0.102 32.0)",
+          "oklch(95.0% 0.031 32.0)"
+        ]
+      },
+      "marigold": {
+        "role": "secondary",
+        "displayName": "Marigold",
+        "canonical": "#f4b52e",
+        "tonalRamp": [
+          "oklch(15.0% 0.058 81.0)",
+          "oklch(26.4% 0.103 81.0)",
+          "oklch(37.9% 0.147 81.0)",
+          "oklch(49.3% 0.156 81.0)",
+          "oklch(60.7% 0.156 81.0)",
+          "oklch(72.1% 0.144 81.0)",
+          "oklch(83.6% 0.085 81.0)",
+          "oklch(95.0% 0.026 81.0)"
+        ]
+      },
+      "navy": {
+        "role": "neutral",
+        "displayName": "Navy",
+        "canonical": "#123a5c",
+        "tonalRamp": [
+          "oklch(15.0% 0.028 247.9)",
+          "oklch(26.4% 0.049 247.9)",
+          "oklch(37.9% 0.070 247.9)",
+          "oklch(49.3% 0.074 247.9)",
+          "oklch(60.7% 0.074 247.9)",
+          "oklch(72.1% 0.069 247.9)",
+          "oklch(83.6% 0.041 247.9)",
+          "oklch(95.0% 0.012 247.9)"
+        ]
+      },
+      "navy-deep": {
+        "role": "neutral",
+        "displayName": "Deep Navy",
+        "canonical": "#0c2a44",
+        "tonalRamp": [
+          "oklch(15.0% 0.022 248.1)",
+          "oklch(26.4% 0.039 248.1)",
+          "oklch(37.9% 0.057 248.1)",
+          "oklch(49.3% 0.060 248.1)",
+          "oklch(60.7% 0.060 248.1)",
+          "oklch(72.1% 0.055 248.1)",
+          "oklch(83.6% 0.033 248.1)",
+          "oklch(95.0% 0.010 248.1)"
+        ]
+      },
+      "sky": {
+        "role": "tertiary",
+        "displayName": "Pale Blue",
+        "canonical": "#bfdce6",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 220.6)",
+          "oklch(26.4% 0.022 220.6)",
+          "oklch(37.9% 0.032 220.6)",
+          "oklch(49.3% 0.034 220.6)",
+          "oklch(60.7% 0.034 220.6)",
+          "oklch(72.1% 0.031 220.6)",
+          "oklch(83.6% 0.018 220.6)",
+          "oklch(95.0% 0.006 220.6)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 0.0)",
+          "oklch(26.4% 0.000 0.0)",
+          "oklch(37.9% 0.000 0.0)",
+          "oklch(49.3% 0.000 0.0)",
+          "oklch(60.7% 0.000 0.0)",
+          "oklch(72.1% 0.000 0.0)",
+          "oklch(83.6% 0.000 0.0)",
+          "oklch(95.0% 0.000 0.0)"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Rating Red",
+        "canonical": "#e2492f",
+        "tonalRamp": [
+          "oklch(15.0% 0.073 32.1)",
+          "oklch(26.4% 0.128 32.1)",
+          "oklch(37.9% 0.183 32.1)",
+          "oklch(49.3% 0.194 32.1)",
+          "oklch(60.7% 0.194 32.1)",
+          "oklch(72.1% 0.180 32.1)",
+          "oklch(83.6% 0.106 32.1)",
+          "oklch(95.0% 0.032 32.1)"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Rating Green",
+        "canonical": "#4fa58a",
+        "tonalRamp": [
+          "oklch(15.0% 0.035 170.4)",
+          "oklch(26.4% 0.062 170.4)",
+          "oklch(37.9% 0.089 170.4)",
+          "oklch(49.3% 0.094 170.4)",
+          "oklch(60.7% 0.094 170.4)",
+          "oklch(72.1% 0.087 170.4)",
+          "oklch(83.6% 0.051 170.4)",
+          "oklch(95.0% 0.016 170.4)"
+        ]
+      },
+      "sky-shade": {
+        "role": "neutral",
+        "displayName": "Coat Shade",
+        "canonical": "#8fbfcf",
+        "tonalRamp": [
+          "oklch(15.0% 0.021 220.4)",
+          "oklch(26.4% 0.037 220.4)",
+          "oklch(37.9% 0.052 220.4)",
+          "oklch(49.3% 0.055 220.4)",
+          "oklch(60.7% 0.055 220.4)",
+          "oklch(72.1% 0.051 220.4)",
+          "oklch(83.6% 0.030 220.4)",
+          "oklch(95.0% 0.009 220.4)"
+        ]
+      },
+      "sky-deep": {
+        "role": "neutral",
+        "displayName": "Trouser Blue",
+        "canonical": "#6b9fb3",
+        "tonalRamp": [
+          "oklch(15.0% 0.023 224.1)",
+          "oklch(26.4% 0.041 224.1)",
+          "oklch(37.9% 0.059 224.1)",
+          "oklch(49.3% 0.063 224.1)",
+          "oklch(60.7% 0.063 224.1)",
+          "oklch(72.1% 0.058 224.1)",
+          "oklch(83.6% 0.034 224.1)",
+          "oklch(95.0% 0.010 224.1)"
+        ]
+      },
+      "sky-tint": {
+        "role": "neutral",
+        "displayName": "Pale Stripe",
+        "canonical": "#e6f1f5",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 221.4)",
+          "oklch(26.4% 0.009 221.4)",
+          "oklch(37.9% 0.012 221.4)",
+          "oklch(49.3% 0.013 221.4)",
+          "oklch(60.7% 0.013 221.4)",
+          "oklch(72.1% 0.012 221.4)",
+          "oklch(83.6% 0.007 221.4)",
+          "oklch(95.0% 0.002 221.4)"
+        ]
+      },
+      "navy-stripe": {
+        "role": "neutral",
+        "displayName": "Navy Stripe",
+        "canonical": "#1b4870",
+        "tonalRamp": [
+          "oklch(15.0% 0.031 248.6)",
+          "oklch(26.4% 0.055 248.6)",
+          "oklch(37.9% 0.079 248.6)",
+          "oklch(49.3% 0.084 248.6)",
+          "oklch(60.7% 0.084 248.6)",
+          "oklch(72.1% 0.078 248.6)",
+          "oklch(83.6% 0.046 248.6)",
+          "oklch(95.0% 0.014 248.6)"
+        ]
+      },
+      "tick-green": {
+        "role": "neutral",
+        "displayName": "Tick Green",
+        "canonical": "#2f7f68",
+        "tonalRamp": [
+          "oklch(15.0% 0.032 170.9)",
+          "oklch(26.4% 0.057 170.9)",
+          "oklch(37.9% 0.082 170.9)",
+          "oklch(49.3% 0.086 170.9)",
+          "oklch(60.7% 0.086 170.9)",
+          "oklch(72.1% 0.080 170.9)",
+          "oklch(83.6% 0.047 170.9)",
+          "oklch(95.0% 0.014 170.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Headings inside a section."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The paragraph under a section heading."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels and window names."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button text."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "walk",
+        "value": "min(0.5s + 0.2s per window width, 1.6s) cubic-bezier(0.45, 0.1, 0.4, 1)",
+        "purpose": "The inspector walks to the chosen window."
+      },
+      {
+        "name": "step",
+        "value": "0.36s ease-in-out infinite alternate",
+        "purpose": "His legs, only while walking."
+      },
+      {
+        "name": "bob",
+        "value": "0.18s ease-in-out infinite alternate",
+        "purpose": "His body, only while walking."
+      },
+      {
+        "name": "state",
+        "value": "0.2s ease",
+        "purpose": "Form button colour and window shine."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "480px"
+      },
+      {
+        "name": "report-list",
+        "value": "560px"
+      },
+      {
+        "name": "header",
+        "value": "700px"
+      },
+      {
+        "name": "table-and-steps",
+        "value": "760px"
+      },
+      {
+        "name": "columns",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action: asking for the free call.",
+      "html": "<button class=\"ds-primary\">Ask for a free call</button>",
+      "css": ".ds-primary{width:100%;min-height:58px;border:0;background:var(--vermilion);color:var(--white);font:22px var(--display);cursor:pointer;transition:background .2s}.ds-primary:hover{background:var(--navy)}.ds-primary:active{background:var(--navy-deep)}.ds-primary:disabled{background:var(--navy);cursor:progress}.ds-primary:focus-visible{outline:4px solid var(--navy);outline-offset:3px}"
+    },
+    {
+      "name": "Header Button",
+      "kind": "button",
+      "refersTo": "button-header",
+      "description": "Compact link to the free call in the header.",
+      "html": "<a class=\"ds-call\" href=\"#book\">Free 15-minute call</a>",
+      "css": ".ds-call{display:inline-block;padding:10px 16px;background:var(--navy);color:var(--white);font:19px var(--display);text-decoration:none}.ds-call:hover{background:var(--vermilion)}.ds-call:focus-visible{outline:4px solid var(--navy);outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary paid action, only on navy.",
+      "html": "<div class=\"ds-navy\"><a class=\"ds-outline\" href=\"#book\">Book an audit</a></div>",
+      "css": ".ds-navy{padding:26px 30px;background:var(--navy)}.ds-outline{display:inline-block;padding:11px 18px;border:2px solid var(--white);color:var(--white);font:18px var(--display);text-decoration:none}.ds-outline:hover{background:var(--white);color:var(--navy)}.ds-outline:focus-visible{outline:4px solid var(--white);outline-offset:3px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field on white paper.",
+      "html": "<label class=\"ds-field\">Email<input type=\"email\"></label>",
+      "css": ".ds-field{display:grid;gap:5px;padding:22px;background:var(--white);color:var(--navy);font:600 17px/1.5 var(--body)}.ds-field input{box-sizing:border-box;width:100%;height:48px;padding:0 12px;border:2px solid var(--navy);border-radius:0;background:var(--white);color:var(--navy);font:500 18px var(--body)}.ds-field input[aria-invalid=true]{border-color:var(--vermilion)}.ds-field input:focus-visible{outline:4px solid var(--navy);outline-offset:3px}"
+    },
+    {
+      "name": "Radio Option",
+      "kind": "input",
+      "refersTo": "choice-selected",
+      "description": "Bordered choice row; the chosen row fills pale blue.",
+      "html": "<div class=\"ds-choices\"><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-request\" checked> Free 15-minute call</label><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-request\"> Security audit, £595</label></div>",
+      "css": ".ds-choices{display:grid;gap:8px;padding:22px;background:var(--white)}.ds-choice{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:center;min-height:48px;padding:0 14px;border:2px solid var(--navy);color:var(--navy);font:600 17px/1.5 var(--body);cursor:pointer}.ds-choice:has(:checked){background:var(--sky)}.ds-choice input{width:20px;height:20px;margin:0;accent-color:var(--vermilion)}.ds-choice input:focus-visible{outline:4px solid var(--navy);outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Plain header links, underlined on hover.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#how\">How it works</a><a href=\"#audit\">The audit</a><a href=\"#pricing\">Pricing</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.3vw,32px);padding:8px 16px;background:var(--marigold);font:600 18px/1.5 var(--body)}.ds-nav a{padding-block:10px;color:var(--navy);text-decoration:none}.ds-nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}.ds-nav a:focus-visible{outline:4px solid var(--navy);outline-offset:3px}"
+    },
+    {
+      "name": "Popular Tag",
+      "kind": "chip",
+      "refersTo": "tag-popular",
+      "description": "Marks the recommended plan, on navy.",
+      "html": "<div class=\"ds-tagbox\"><span class=\"ds-tag\">Most popular</span></div>",
+      "css": ".ds-tagbox{padding:20px;background:var(--navy)}.ds-tag{display:inline-block;padding:2px 8px;background:var(--marigold);color:var(--navy);font:600 16px/1.5 var(--body)}"
+    },
+    {
+      "name": "Window Tab",
+      "kind": "custom",
+      "refersTo": "window-label-selected",
+      "description": "A rated window that opens its audit check; shown selected.",
+      "html": "<div class=\"ds-wall\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\"><svg class=\"ds-window\" viewBox=\"0 0 154 186\" aria-hidden=\"true\">\n  <path class=\"ds-glass\" d=\"M8 0h138v170H8z\" />\n  <path class=\"ds-shine\" d=\"M8 0h64v76zM82 0h64v76zM82 86h64v84zM8 86v0z\" />\n  <path class=\"ds-frame\" d=\"M72 0h10v170H72zM8 76h138v10H8z\" />\n  <path class=\"ds-sill\" d=\"M0 170h154v16H0z\" />\n</svg><span class=\"ds-name\">Users and access</span><span class=\"ds-rating\">Red</span></button></div>",
+      "css": ".ds-wall{width:170px;padding:24px;background:var(--navy)}.ds-tab{display:grid;justify-items:center;width:100%;padding:0 0 10px;border:0;background:none;color:var(--white);font:600 16px/1.2 var(--body);cursor:pointer}.ds-window{display:block;width:100%;height:auto}.ds-glass{fill:var(--glass,var(--red))}.ds-shine{fill:var(--white);opacity:.2;transition:opacity .2s}.ds-frame{fill:var(--navy)}.ds-sill{fill:var(--white)}.ds-name{margin-top:12px}.ds-rating{margin-top:6px;color:var(--sky);font-weight:500}.ds-tab:hover .ds-name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}.ds-tab[aria-selected=true] .ds-name{background:var(--marigold);box-shadow:0 0 0 5px var(--marigold);color:var(--navy);text-decoration:none}.ds-tab:hover .ds-shine{opacity:.45}.ds-tab:active .ds-sill{fill:var(--marigold)}.ds-tab:focus-visible{outline:4px solid var(--marigold);outline-offset:3px}"
+    },
+    {
+      "name": "Inspector",
+      "kind": "custom",
+      "description": "The recurring figure, here with his clipboard. On pale blue, set --coat to #8fbfcf, --shade to #6b9fb3, and --trouser, --glove and --boot to navy.",
+      "html": "<div class=\"ds-scene\"><svg class=\"ds-inspector\" viewBox=\"0 0 150 230\" aria-hidden=\"true\">\n  <g class=\"ds-leg ds-back\"><path class=\"ds-trouser\" d=\"M66 176h19v38H66z\" /><path class=\"ds-boot\" d=\"M66 210h19q13 3 14 14H66z\" /></g>\n  <g class=\"ds-leg ds-front\"><path class=\"ds-trouser\" d=\"M38 176h19v38H38z\" /><path class=\"ds-boot\" d=\"M38 210h19q13 3 14 14H38z\" /></g>\n  <path class=\"ds-coat\" d=\"M62 72q30 0 34 36l6 82H22l6-82q4-36 34-36z\" />\n  <path class=\"ds-face\" d=\"M62 72l14 5-14 36-14-36z\" />\n  <path class=\"ds-line\" d=\"M60 113h4v77h-4zM52 74l10 10 10-10 2 12-12 4-12-4z\" />\n  <path class=\"ds-face\" d=\"M40 42h46v14q0 20-23 20T40 56z\" />\n  <path class=\"ds-face\" d=\"M84 50l9 8-9 4z\" />\n  <circle class=\"ds-line\" cx=\"68\" cy=\"50\" r=\"3\" /><circle class=\"ds-line\" cx=\"80\" cy=\"50\" r=\"3\" />\n  <path class=\"ds-line\" d=\"M66 64h15q-2 5-7.500 5T66 64z\" />\n  <path class=\"ds-shade\" d=\"M36 44q0-32 28-32 24 0 27 24l15 3v7z\" />\n\n    <path class=\"ds-prop\" d=\"M106 74l38 8-11 54-38-8z\" />\n    <path class=\"ds-face\" d=\"M111 85l26 5-8 38-26-5z\" />\n    <path class=\"ds-line\" d=\"M114 93l18 4-.8 4-18-4zM112 103l18 4-.8 4-18-4zM116 72l18 4-1.600 8-18-4z\" />\n  \n  <path class=\"ds-shade\" d=\"M74 84q14-6 19 8l6 14 8-4 5 15-17 9q-7 3-11-5L70 98q-3-9 4-14z\" />\n  <path class=\"ds-glove\" d=\"M105 105l6 17q13-1 14-10t-8-10q-7-1-12 3z\" />\n</svg></div>",
+      "css": ".ds-scene{width:150px;padding:24px 24px 0;background:var(--navy)}.ds-inspector{display:block;width:100%;height:auto;overflow:visible}.ds-coat{fill:var(--coat,var(--sky))}.ds-shade{fill:var(--shade,#8fbfcf)}.ds-trouser{fill:var(--trouser,#6b9fb3)}.ds-glove{fill:var(--glove,#6b9fb3)}.ds-face{fill:var(--white)}.ds-line{fill:var(--navy)}.ds-prop{fill:var(--marigold)}.ds-boot{fill:var(--boot,var(--marigold))}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Safety Poster",
+    "overview": "MODE Care looks like a British public safety poster from the 1940s to 60s, made from flat cut paper. A website is a building, and someone sensible goes round checking its windows. Large areas of marigold, navy, vermilion, pale blue and white meet edge to edge, with one thing to say in each.\n\nThe tone is steady and friendly. Risk appears as a red window and a plain sentence, never as an alarm. Headlines are big and round-shouldered; the text beneath them is short and set at a comfortable reading size.\n\nIllustration is part of the system. Every drawing is built from the same solid shapes and palette, and the inspector in his pale blue coat is the recurring figure.",
+    "keyCharacteristics": [
+      "Whole regions of solid colour, stacked without gaps or dividers",
+      "Square corners on every surface and control",
+      "No shadows, gradients or textures",
+      "One round, sturdy display face with a plain humanist text face",
+      "Flat SVG drawings: the inspector, the window and simple objects",
+      "Motion only when it answers the visitor"
+    ],
+    "rules": [
+      {
+        "name": "The Whole Region Rule",
+        "body": "A main colour fills its region from edge to edge. Neighbouring regions change colour, and that change is the divider.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rated in Words Rule",
+        "body": "Red, amber and green always appear with the word Red, Amber or Green. The colour never carries the rating alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Reds Rule",
+        "body": "Vermilion is for actions, regions and errors. Rating Red is only for ratings.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Weight Rule",
+        "body": "Hammersmith One has one weight. Set it at 400 and make emphasis with size or colour.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Headings, labels and buttons use sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Standing Figure Rule",
+        "body": "The inspector stands on something: a sill, the bottom of a scene or the edge of a region. He may cross into the next region, as he does below the report.",
+        "section": "layout"
+      },
+      {
+        "name": "The Cut Paper Rule",
+        "body": "Every surface is one solid colour. If something needs to stand out, change its colour or size.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give each region one solid colour from edge to edge.",
+      "Do write the rating beside every red, amber or green mark.",
+      "Do keep vermilion for the main action on light regions and white paper.",
+      "Do build new drawings from flat shapes in the existing palette.",
+      "Do use the inspector's darker colours on pale blue regions.",
+      "Do switch focus outlines to marigold on navy regions.",
+      "Do label illustrative ratings and reports as examples."
+    ],
+    "donts": [
+      "Don't add shadows, gradients or textures.",
+      "Don't round the corners of panels, buttons or fields.",
+      "Don't put borders around panels or sections; borders mark controls.",
+      "Don't use Rating Red for buttons or vermilion for ratings.",
+      "Don't set text in Rating Green on white; use Tick Green for marks there.",
+      "Don't animate the inspector unless the visitor has asked him to move."
+    ]
+  }
+}

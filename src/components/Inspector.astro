@@ -1,0 +1,50 @@
+---
+interface Props { holding?: 'clipboard' | 'hammer' | 'torch' }
+const { holding = 'clipboard' } = Astro.props;
+---
+<svg viewBox="0 0 150 230" aria-hidden="true">
+  <g class="leg back"><path class="trouser" d="M66 176h19v38H66z" /><path class="boot" d="M66 210h19q13 3 14 14H66z" /></g>
+  <g class="leg front"><path class="trouser" d="M38 176h19v38H38z" /><path class="boot" d="M38 210h19q13 3 14 14H38z" /></g>
+  <path class="coat" d="M62 72q30 0 34 36l6 82H22l6-82q4-36 34-36z" />
+  <path class="face" d="M62 72l14 5-14 36-14-36z" />
+  <path class="line" d="M60 113h4v77h-4zM52 74l10 10 10-10 2 12-12 4-12-4z" />
+  <path class="face" d="M40 42h46v14q0 20-23 20T40 56z" />
+  <path class="face" d="M84 50l9 8-9 4z" />
+  <circle class="line" cx="68" cy="50" r="3" /><circle class="line" cx="80" cy="50" r="3" />
+  <path class="line" d="M66 64h15q-2 5-7.500 5T66 64z" />
+  <path class="shade" d="M36 44q0-32 28-32 24 0 27 24l15 3v7z" />
+  {holding === 'clipboard' && <Fragment>
+    <path class="prop" d="M106 74l38 8-11 54-38-8z" />
+    <path class="face" d="M111 85l26 5-8 38-26-5z" />
+    <path class="line" d="M114 93l18 4-.8 4-18-4zM112 103l18 4-.8 4-18-4zM116 72l18 4-1.600 8-18-4z" />
+  </Fragment>}
+  {holding === 'hammer' && <Fragment>
+    <path class="prop" d="M120 44l9 2-15 84-9-2z" />
+    <path class="face" d="M106 30l40 8-3.500 19-40-8z" />
+  </Fragment>}
+  {holding === 'torch' && <Fragment>
+    <path class="beam" d="M146 94L246 64A44 44 0 1 1 246 146L146 118z" />
+    <path class="prop" d="M102 99h30l14-9v32l-14-9h-30z" />
+  </Fragment>}
+  <path class="shade" d="M74 84q14-6 19 8l6 14 8-4 5 15-17 9q-7 3-11-5L70 98q-3-9 4-14z" />
+  <path class="glove" d="M105 105l6 17q13-1 14-10t-8-10q-7-1-12 3z" />
+</svg>
+
+<style>
+  svg { width: 100%; height: auto; overflow: visible; }
+  .coat { fill: var(--coat, var(--sky)); }
+  .shade { fill: var(--shade, #8fbfcf); }
+  .trouser { fill: var(--trouser, #6b9fb3); }
+  .glove { fill: var(--glove, #6b9fb3); }
+  .face { fill: var(--white); }
+  .line { fill: var(--navy); }
+  .prop { fill: var(--marigold); }
+  .boot { fill: var(--boot, var(--marigold)); }
+  .beam { fill: var(--white); opacity: 0.4; }
+  .leg { transform-origin: 50% 176px; }
+  :global(.walking) .front { animation: step 0.36s ease-in-out infinite alternate; }
+  :global(.walking) .back { animation: step 0.36s ease-in-out infinite alternate-reverse; }
+  :global(.walking) svg { animation: bob 0.18s ease-in-out infinite alternate; }
+  @keyframes step { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+  @keyframes bob { to { transform: translateY(-3%); } }
+</style>

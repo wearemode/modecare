@@ -1,51 +1,35 @@
 ---
-const links = [
-  { href: '#how', label: 'How it works' },
-  { href: '#audit', label: 'The audit' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#about', label: 'About' },
-];
+import Logo from '../assets/logo.svg';
 ---
 <header class="wrap">
-  <a class="logo" href="#top"><span class="mode">MODE</span><span class="care">Care</span></a>
+  <a class="logo" href="#top"><Logo /></a>
+  <a class="call" href="#book" data-request="Free">Free 15-minute call</a>
   <nav aria-label="Main">
-    {links.map(({ href, label }) => <a href={href}>{label}</a>)}
-    <a class="book" href="#book">Book an audit</a>
+    <a href="#how">How it works</a>
+    <a href="#audit">The audit</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#about">About</a>
   </nav>
 </header>
 
 <style>
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    align-items: center;
-    justify-content: space-between;
-    padding: 24px 32px;
+  header { display: flex; flex-wrap: wrap; gap: 4px 32px; align-items: center; justify-content: space-between; padding-block: 18px; }
+  .call { order: 1; padding: 10px 16px; background: var(--navy); color: var(--white); font: 19px var(--display); text-decoration: none; }
+  .call:hover { background: var(--vermilion); }
+  .logo :global(svg) { width: auto; height: 42px; }
+  nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.3vw, 32px); font-weight: 600; }
+  nav a { padding-block: 10px; text-decoration: none; }
+  @media (max-width: 700px) {
+    header { justify-content: space-between; column-gap: 12px; padding-block: 10px 2px; }
+    .call { order: 0; padding: 7px 12px; font-size: 17px; }
+    .logo :global(svg) { height: 30px; }
+    nav { width: 100%; margin: 0; }
+    nav a { padding-block: 7px; }
   }
-  a { text-decoration: none; }
-  .logo {
-    display: flex;
-    gap: 10px;
-    align-items: baseline;
-    font-family: var(--display);
-    font-size: 24px;
+  @media (max-width: 385px) {
+    .logo :global(svg) { height: 26px; }
+    .call { padding-inline: 10px; font-size: 15px; }
+    nav { column-gap: 14px; font-size: 16px; }
   }
-  .mode { font-weight: 700; letter-spacing: 0.04em; }
-  .care { font-weight: 500; color: var(--accent); }
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    align-items: center;
-    font-size: 15px;
-  }
-  .book {
-    padding: 12px 20px;
-    border-radius: 8px;
-    background: var(--ink);
-    color: var(--white);
-    font-weight: 600;
-  }
-  .book:hover { background: var(--accent); color: var(--white); }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 </style>

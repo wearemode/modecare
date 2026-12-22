@@ -1,26 +1,44 @@
 ---
+import Inspector from './Inspector.astro';
+import Window from './Window.astro';
 const steps = [
-  { title: 'Audit', text: 'A fixed-price review of your Craft install, users, config and server. You get a plain-English report within 5 working days.' },
-  { title: 'Harden', text: 'We fix what the audit finds, starting with the highest risk: settings, accounts, headers, firewall rules and backups.' },
-  { title: 'Care', text: 'Monthly updates, fast critical patches, monitoring and a report you can share with your board or insurer.' },
-];
+  { title: 'Audit', rating: 'red', holding: 'clipboard', text: 'A fixed-price review of your Craft install, users, config and server. You get a plain-English report within 5 working days.' },
+  { title: 'Harden', rating: 'amber', holding: 'hammer', text: 'We fix what the audit finds, starting with the highest risk: settings, accounts, headers, firewall rules and backups.' },
+  { title: 'Care', rating: 'green', holding: 'torch', text: 'Monthly updates, fast critical patches, monitoring and a report you can share with your board or insurer.' },
+] as const;
 ---
-<section id="how" class="wrap section">
-  <h2>How it works</h2>
-  <ol class="row">
-    {steps.map(({ title, text }, i) => (
-      <li class="card">
-        <p class="number">0{i + 1}</p>
-        <h3>{title}</h3>
-        <p class="text">{text}</p>
-      </li>
-    ))}
-  </ol>
+<section id="how" class="how">
+  <div class="wrap section">
+    <h2>How it works</h2>
+    <ol>
+      {steps.map(({ title, rating, holding, text }) => (
+        <li>
+          <div class:list={['scene', holding]}>
+            {holding === 'torch' && <svg class="moon" viewBox="0 0 60 60" aria-hidden="true"><path fill="#fff" d="M38 4a28 28 0 1 0 18 40A24 24 0 0 1 38 4z" /></svg>}
+            <div class="who"><Inspector holding={holding} /></div>
+            <div class="pane"><Window rating={rating} /></div>
+          </div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
 </section>
 
 <style>
-  ol { margin-top: 44px; padding: 0; list-style: none; }
-  .number { color: var(--accent); font-family: var(--display); font-size: 44px; font-weight: 700; }
-  h3 { margin: 12px 0 8px; font-size: 24px; }
-  .text { color: var(--text); }
+  .how { background: var(--white); }
+  ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(36px, 4vw, 56px); }
+  .scene { position: relative; height: clamp(260px, 25vw, 350px); overflow: hidden; background: var(--navy); }
+  .pane { position: absolute; top: 14%; right: 12%; width: 41%; }
+  .who { position: absolute; bottom: 0; left: 9%; z-index: 1; width: 37%; }
+  .moon { position: absolute; top: 9%; left: 8%; width: 13%; }
+  h3 { margin-top: 26px; font-size: 36px; }
+  li p { margin-top: 8px; padding-right: 40px; }
+  @media (max-width: 760px) {
+    ol { grid-template-columns: 1fr; gap: 44px; }
+    .scene { height: 68vw; }
+    h3 { margin-top: 18px; }
+    li p { padding-right: 0; }
+  }
 </style>

@@ -1,0 +1,52 @@
+---
+import Inspector from './Inspector.astro';
+import { checks } from '../content';
+const names = { red: 'Red', amber: 'Amber', green: 'Green' };
+const order = ['red', 'amber', 'green'];
+const ranked = [...checks].sort((a, b) => order.indexOf(a.rating) - order.indexOf(b.rating));
+const fixes = ranked.filter(({ rating }) => rating !== 'green');
+---
+<!-- Example only. Swap in extracts from the redacted report when it's ready. -->
+<section class="report">
+  <div class="wrap section">
+    <div class="copy">
+      <h2>What you get back</h2>
+      <p>Report in 5 working days, plus a 30-minute walkthrough. It's in plain English, with the most urgent fix at the top.</p>
+      <div class="figure"><Inspector /></div>
+    </div>
+    <figure>
+      <div class="sheet">
+        <h3>Security audit: summary</h3>
+        <ul>
+          {ranked.map(({ title, rating }) => <li><span class:list={['swatch', rating]}></span>{title}<b>{names[rating]}</b></li>)}
+        </ul>
+        <h3>Fix in this order</h3>
+        <ol>{fixes.map(({ fix }) => <li>{fix}</li>)}</ol>
+      </div>
+      <figcaption>Example only. Every audit comes with a prioritised fix list.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .report { background: var(--sky); }
+  .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
+  /* Stands with his boots in the next section */
+  .copy { position: relative; align-self: stretch; }
+  .figure { --coat: #8fbfcf; --shade: #6b9fb3; --trouser: var(--navy); --glove: var(--navy); --boot: var(--navy); position: absolute; bottom: calc(var(--section) * -1 - 44px); left: 4%; z-index: 1; width: min(76%, 370px); }
+  .copy p { margin-top: 20px; font-size: 20px; max-width: 28em; }
+  .sheet { padding: clamp(24px, 3.4vw, 48px); background: var(--white); }
+  h3 { font-size: 28px; }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin: 18px 0 40px; }
+  ul li { display: flex; gap: 12px; align-items: center; padding-block: 9px; }
+  b { margin-left: auto; font-weight: 600; }
+  .swatch { width: 20px; height: 24px; }
+  .red { background: var(--red); }
+  .amber { background: var(--marigold); }
+  .green { background: var(--green); }
+  ol { display: grid; gap: 10px; margin-top: 16px; padding-left: 1.3em; list-style: decimal; }
+  ol li::marker { font-family: var(--display); color: var(--vermilion); }
+  figcaption { margin-top: 14px; font-size: 16px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } .figure { display: none; } }
+  @media (max-width: 560px) { ul { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,108 @@
+---
+interface Props { id: string; full?: boolean }
+const { id, full = false } = Astro.props;
+---
+<div class="paper">
+  <form method="post" data-enquiry>
+    <h2 id={`${id}-title`}>{full ? 'Tell us about your site' : 'Free 15-minute call'}</h2>
+    {full ? (
+      <fieldset>
+        <legend>What would you like?</legend>
+        <label class="choice"><input type="radio" name="request" value="Free 15-minute call" checked /> Free 15-minute call</label>
+        <label class="choice"><input type="radio" name="request" value="Security audit, £595" /> Security audit, £595</label>
+      </fieldset>
+      <label>Name<input type="text" name="name" autocomplete="name" aria-describedby={`${id}-name`} required /><span class="wrong" id={`${id}-name`} hidden>Enter your name.</span></label>
+    ) : (
+      <input type="hidden" name="request" value="Free 15-minute call" />
+    )}
+    <label>Email<input type="email" name="email" autocomplete="email" aria-describedby={`${id}-email`} required /><span class="wrong" id={`${id}-email`} hidden>Enter an email address, like name@example.org.</span></label>
+    <label>Website address<input type="text" name="website" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" aria-describedby={`${id}-website`} required /><span class="wrong" id={`${id}-website`} hidden>Enter your website address, like example.org.</span></label>
+    {full && (
+      <label>Craft version (if you know it)<select name="craft_version">
+        <option>Not sure</option>
+        <option>Craft 5</option>
+        <option>Craft 4</option>
+        <option>Craft 3 or older</option>
+      </select></label>
+    )}
+    <p class="error" role="alert" data-error hidden>Sorry, that didn't send. Please try again in a few minutes.</p>
+    <button type="submit" disabled>{full ? 'Send my request' : 'Ask for a free call'}</button>
+    <noscript><p>This form needs JavaScript turned on.</p></noscript>
+  </form>
+  <div class="done" tabindex="-1" data-done hidden>
+    <h2>Thank you. That's with us.</h2>
+    <p>We'll reply within one working day.</p>
+  </div>
+</div>
+
+<script>
+  import { connect } from '../hubspot';
+  document.querySelectorAll<HTMLFormElement>('[data-enquiry]').forEach(connect);
+
+  // Links to the form arrive with the call or the audit already chosen
+  document.querySelectorAll<HTMLElement>('[data-request]').forEach((link) =>
+    link.addEventListener('click', () => {
+      const choice = document.querySelector<HTMLInputElement>(`#book input[value^="${link.dataset.request}"]`);
+      if (choice) choice.checked = true;
+    }),
+  );
+</script>
+
+<style>
+  .paper { padding: clamp(22px, 2.1vw, 30px); background: var(--white); color: var(--navy); }
+  .paper :focus-visible { outline-color: var(--navy); }
+  form { display: grid; gap: 14px; }
+  h2 { font-size: 30px; letter-spacing: 0; }
+  label { display: grid; gap: 5px; font-weight: 600; font-size: 17px; }
+  input:not([type='radio']), select {
+    width: 100%;
+    height: 48px;
+    padding: 0 12px;
+    border: 2px solid var(--navy);
+    border-radius: 0;
+    background: var(--white);
+    color: var(--navy);
+    font: 500 18px var(--body);
+  }
+  input[aria-invalid='true'] { border-color: var(--vermilion); }
+  .wrong { color: var(--vermilion); font-size: 16px; }
+  select {
+    appearance: none;
+    background: var(--white) url('../assets/chevron.svg') no-repeat right 14px center;
+  }
+  fieldset { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+  legend { margin-bottom: 8px; padding: 0; font-weight: 600; font-size: 17px; }
+  .choice {
+    grid-template-columns: 22px 1fr;
+    gap: 12px;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 2px solid var(--navy);
+    cursor: pointer;
+  }
+  .choice:has(:checked) { background: var(--sky); }
+  .choice input { width: 20px; height: 20px; margin: 0; }
+  button {
+    min-height: 58px;
+    margin-top: 4px;
+    border: 0;
+    background: var(--vermilion);
+    color: var(--white);
+    font: 22px var(--display);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  button:hover { background: var(--navy); }
+  button:active { background: var(--navy-deep); }
+  button:disabled { background: var(--navy); cursor: progress; }
+  .error { padding: 10px 12px; background: var(--vermilion); color: var(--white); font-weight: 600; font-size: 16px; }
+  @media (max-width: 480px) {
+    .paper { padding: 18px; }
+    form { gap: 10px; }
+    h2 { font-size: 26px; }
+    button { min-height: 48px; margin-top: 2px; }
+    input:not([type='radio']), select { height: 44px; }
+  }
+  .done { display: grid; gap: 10px; outline: none; }
+</style>

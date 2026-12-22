@@ -1,40 +1,36 @@
-<section id="about" class="wrap section">
-  <!-- TODO: replace with a real photo (4:5) -->
-  <div class="photo">Photo of Simon</div>
-  <div class="text">
-    <h2>Hands-on, from audit to fix</h2>
-    <p>I'm Simon Davies, founder of MODE. You work with me directly: no account managers, no handoffs to juniors.</p>
-    <ul>
-      <li>18 years as a developer, 10 of them freelance</li>
-      <li>Investigated and cleaned up compromised Craft sites</li>
-      <li>Hardened production servers behind Cloudflare and load balancers</li>
-      <li>Built the ticketing system for Birmingham Museums Trust</li>
-    </ul>
+---
+import Inspector from './Inspector.astro';
+---
+<section id="about" class="about">
+  <div class="wrap">
+    <!-- Swap this drawing for the photo of Simon when it's ready. -->
+    <div class="portrait"><Inspector /></div>
+    <div class="text">
+      <h2>Hands-on, from audit to fix</h2>
+      <p>I'm Simon Davies, founder of MODE. You work with me directly: no account managers, no handoffs to juniors.</p>
+      <ul>
+        <li>18 years as a developer, 10 of them freelance</li>
+        <li>Investigated and cleaned up compromised Craft sites</li>
+        <li>Hardened production servers behind Cloudflare and load balancers</li>
+        <li>Built the ticketing system for Birmingham Museums Trust</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <style>
-  section { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
-  .photo {
-    display: flex;
-    flex: 1 1 320px;
-    align-items: center;
-    justify-content: center;
-    max-width: 420px;
-    aspect-ratio: 4 / 5;
-    border-radius: 16px;
-    background: var(--slot);
-    color: var(--muted);
-    font-size: 15px;
-  }
-  .text { flex: 999 1 480px; min-width: 0; }
-  p { margin-top: 18px; color: var(--text); font-size: 18px; }
-  ul {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 24px;
-    padding-left: 20px;
-    font-size: 17px;
+  .about { background: var(--marigold); }
+  .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 0 clamp(32px, 6vw, 96px); }
+  .portrait { display: grid; place-items: end center; min-height: 560px; overflow: hidden; margin-left: calc(var(--gutter) * -1); padding: 48px 40px 0; background: var(--vermilion); }
+  .portrait :global(svg) { width: min(330px, 74%); margin-bottom: -44px; }
+  .text { align-self: center; padding-block: var(--section); }
+  p { margin-top: 20px; font-size: 21px; }
+  ul { display: grid; gap: 12px; margin-top: 28px; }
+  li { padding-left: 32px; background: url('../assets/square.svg') no-repeat 0 0.3em; font-weight: 600; }
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; }
+    .portrait { min-height: 0; margin-inline: calc(var(--gutter) * -1); }
+    .portrait :global(svg) { width: 200px; margin-bottom: -26px; }
+    .text { padding-block: 48px 72px; }
   }
 </style>

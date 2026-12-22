@@ -1,30 +1,27 @@
 ---
-const audiences = [
-  'Sites still on Craft 3 or 4',
-  'Charities and museums',
-  'Membership and public bodies',
-  'Sites whose developer has moved on',
-  'Craft Commerce shops',
-  'Agencies that build in Craft',
-];
+import { quotes } from '../content';
+const audiences = ['Sites still on Craft 3 or 4', 'Charities and museums', 'Membership and public bodies', 'Sites whose developer has moved on', 'Craft Commerce shops', 'Agencies that build in Craft'];
 ---
-<section class="band">
-  <div class="wrap">
+<section class="who">
+  <div class="wrap section">
     <h2>Who it's for</h2>
     <ul>{audiences.map((audience) => <li>{audience}</li>)}</ul>
+    {quotes.length > 0 && (
+      <div class="quotes">
+        {quotes.map(({ text, name, organisation }) => (
+          <figure><blockquote>{text}</blockquote><figcaption>{name}, {organisation}</figcaption></figure>
+        ))}
+      </div>
+    )}
   </div>
 </section>
 
 <style>
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
-    padding: 0;
-    list-style: none;
-    font-size: 17px;
-    font-weight: 500;
-  }
-  li { padding: 10px 18px; border: 1.5px solid var(--ink); border-radius: 999px; }
+  .who { background: var(--white); }
+  .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 28px clamp(32px, 6vw, 96px); }
+  li { padding-block: 9px; font: clamp(25px, 2.8vw, 38px)/1.15 var(--display); }
+  .quotes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+  blockquote { font: 26px/1.3 var(--display); }
+  figcaption { margin-top: 12px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
 </style>

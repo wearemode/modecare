@@ -1,0 +1,22 @@
+---
+import type { Rating } from '../content';
+interface Props { rating: Rating }
+const { rating } = Astro.props;
+---
+<svg class:list={['window', rating]} viewBox="0 0 154 186" aria-hidden="true">
+  <path class="glass" d="M8 0h138v170H8z" />
+  <path class="shine" d="M8 0h64v76zM82 0h64v76zM82 86h64v84z" />
+  <path class="frame" d="M72 0h10v170H72zM8 76h138v10H8z" />
+  <path class="sill" d="M0 170h154v16H0z" />
+</svg>
+
+<style>
+  svg { width: 100%; height: auto; }
+  .red { --glass: var(--red); }
+  .amber { --glass: var(--marigold); }
+  .green { --glass: var(--green); }
+  .glass { fill: var(--glass); }
+  .shine { fill: var(--white); opacity: 0.2; }
+  .frame { fill: var(--navy); }
+  .sill { fill: var(--white); }
+</style>

@@ -1,23 +1,45 @@
----
-const reasons = [
-  { title: 'Craft 4 is out of support', text: 'Craft 4 stopped getting security fixes on 30 April 2026, and Craft 3 two years before that. Sites still on them are exposed to every new flaw.' },
-  { title: 'Craft 5 has had a busy year', text: 'Several critical vulnerabilities were fixed in 2026. Patching fast matters, because attackers now use AI tools to exploit known holes sooner.' },
-  { title: 'Most attacks need a login', text: "Stale accounts, weak passwords and risky production settings are the real way in. Fixing those is hardening, and updates don't do it." },
-];
----
-<section class="band">
-  <div class="wrap">
+<section class="why on-dark">
+  <div class="wrap section">
     <h2>Plugin updates alone don't keep a Craft site safe.</h2>
-    <div class="row">
-      {reasons.map(({ title, text }) => <div class="reason"><h3>{title}</h3><p>{text}</p></div>)}
-    </div>
+    <ul>
+      <li>
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <path fill="#fff" d="M14 26l130-12 8 124-130 12z" /><path fill="#123A5C" d="M14 26l130-12 2 34-130 12z" />
+          <circle fill="#F4B52E" cx="46" cy="36" r="8" /><circle fill="#F4B52E" cx="116" cy="30" r="8" />
+          <text x="86" y="124" text-anchor="middle" transform="rotate(-5 86 110)">30</text>
+        </svg>
+        <h3>Craft 4 is out of support</h3>
+        <p>Craft 4 stopped getting security fixes on 30 April 2026, and Craft 3 two years before that. Sites still on them are exposed to every new flaw.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <g transform="rotate(-38 80 80)"><rect fill="#F4B52E" x="2" y="54" width="156" height="52" rx="26" /><path fill="#fff" d="M54 54h52v52H54z" />
+          <g fill="#123A5C"><circle cx="68" cy="68" r="4" /><circle cx="92" cy="68" r="4" /><circle cx="68" cy="92" r="4" /><circle cx="92" cy="92" r="4" /><circle cx="80" cy="80" r="4" /></g></g>
+        </svg>
+        <h3>Craft 5 has had a busy year</h3>
+        <p>Several critical vulnerabilities were fixed in 2026. Patching fast matters, because attackers now use AI tools to exploit known holes sooner.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <g transform="rotate(-35 80 80)"><path fill="#BFDCE6" d="M70 68h88v22h-12v20h-18V90h-10v14h-16V90H70z" /><circle fill="#BFDCE6" cx="42" cy="80" r="40" /><circle fill="#C9371F" cx="32" cy="80" r="13" /></g>
+        </svg>
+        <h3>Most attacks need a login</h3>
+        <p>Stale accounts, weak passwords and risky production settings are the real way in. Fixing those is hardening, and updates don't do it.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
 <style>
-  h2 { max-width: 760px; line-height: 1.1; }
-  .row { margin-top: 44px; }
-  .reason { flex: 1 1 300px; min-width: 0; padding-top: 20px; border-top: 3px solid var(--ink); }
-  h3 { margin-bottom: 10px; font-size: 22px; }
-  p { color: var(--text); }
+  .why { background: var(--vermilion); color: var(--white); }
+  h2 { max-width: 14em; }
+  ul { display: grid; gap: clamp(36px, 4vw, 52px); margin-top: clamp(44px, 5vw, 72px); }
+  li { display: grid; grid-template-columns: 150px minmax(0, 5fr) minmax(0, 6fr); gap: 12px clamp(24px, 4vw, 64px); align-items: center; }
+  li h3 { font-size: clamp(28px, 2.9vw, 40px); }
+  li p { font-size: 20px; }
+  text { font: 72px var(--display); fill: var(--navy); }
+  @media (max-width: 900px) {
+    li { grid-template-columns: 96px minmax(0, 1fr); }
+    li p { grid-column: 1 / -1; font-size: 18px; }
+  }
 </style>

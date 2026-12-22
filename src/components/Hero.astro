@@ -1,90 +1,191 @@
 ---
-const summary = [
-  { check: 'Craft version supported', rating: 'Amber' },
-  { check: 'Admin accounts and 2FA', rating: 'Red' },
-  { check: 'Production config', rating: 'Amber' },
-  { check: 'Server and headers', rating: 'Green' },
-  { check: 'Backups tested', rating: 'Red' },
-];
+import EnquiryForm from './EnquiryForm.astro';
+import Inspector from './Inspector.astro';
+import Window from './Window.astro';
+import { checks } from '../content';
+
+const lead = "Security-led Craft care from a London developer with 18 years' experience. Start with a fixed-price audit, then let us keep you safe every month.";
+const first = 2;
+const names = { red: 'Red', amber: 'Amber', green: 'Green' };
 ---
-<section id="top" class="wrap">
-  <div class="intro">
-    <p class="eyebrow">Security and care for Craft CMS</p>
+<section id="top" class="wrap opening">
+  <div>
     <h1>Your Craft CMS site, patched, hardened and watched.</h1>
-    <p class="lead">Security-led Craft care from a London developer with 18 years' experience. Start with a fixed-price audit, then let us keep you safe every month.</p>
-    <div class="actions">
-      <a class="button" href="#book">Book a security audit · £595</a>
-      <a class="outline" href="#book">Free 15-minute call</a>
-    </div>
+    <p class="lead">{lead}</p>
   </div>
-  <div class="summary">
-    <p class="title">Sample audit summary</p>
-    <ul>
-      {summary.map(({ check, rating }) => (
-        <li><span>{check}</span><span class:list={['rating', rating.toLowerCase()]}>{rating}</span></li>
-      ))}
-    </ul>
-    <p class="note">Example only. Every audit comes with a prioritised fix list.</p>
+  <EnquiryForm id="call" />
+</section>
+
+<section id="audit" class="building on-dark" aria-labelledby="audit-title">
+  <svg class="roof" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M64 100L720 0l656 100z" /></svg>
+  <p class="fascia"><span class="wrap">Example ratings. Pick a window to look closer.</span></p>
+  <div class="wall">
+    <div class="wrap">
+      <div class="windows" role="tablist" aria-label="The eight audit checks">
+        {checks.map(({ title, rating }, i) => (
+          <button role="tab" id={`tab-${i}`} aria-controls={`check-${i}`} aria-selected={i === first ? 'true' : 'false'} tabindex={i === first ? 0 : -1}>
+            <Window rating={rating} />
+            <span class="name">{title}</span>
+            <span class="rating">{names[rating]}</span>
+          </button>
+        ))}
+        <div class="inspector" data-inspector><Inspector /></div>
+      </div>
+      <div class="ground">
+        <div class="intro">
+          <p class="lead-small">{lead}</p>
+          <h2 id="audit-title">What the audit checks</h2>
+          <p>Eight areas, each rated red, amber or green, with the fixes in priority order.</p>
+        </div>
+        <div class="panels">
+          {checks.map(({ title, covers, rating, finding, fix }, i) => (
+            <div class="panel" role="tabpanel" id={`check-${i}`} aria-labelledby={`tab-${i}`}>
+              <h3>{title}</h3>
+              <p>{covers}</p>
+              <dl>
+                <div><dt>Example finding, {names[rating].toLowerCase()}</dt><dd>{finding}</dd></div>
+                <div><dt>What we'd do</dt><dd>{fix}</dd></div>
+              </dl>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<style>
-  section {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 56px;
-    align-items: center;
-    padding: 72px 32px 96px;
-  }
-  .intro { flex: 999 1 560px; min-width: 0; }
-  .eyebrow {
-    margin-bottom: 20px;
-    color: var(--accent);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  h1 {
-    font-size: clamp(40px, 6vw, 72px);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-  }
-  .lead { max-width: 620px; margin-top: 28px; color: var(--text); font-size: 20px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; font-size: 17px; }
-  .button { padding: 16px 26px; }
-  .outline {
-    padding: 15px 24px;
-    border: 1.5px solid var(--ink);
-    border-radius: 10px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .outline:hover { border-color: var(--accent); }
+<script>
+  const list = document.querySelector<HTMLElement>('.windows')!;
+  const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('.panel')];
+  const inspector = list.querySelector<HTMLElement>('[data-inspector]')!;
+  let current = tabs.findIndex((tab) => tab.ariaSelected === 'true');
 
-  .summary {
-    flex: 1 1 340px;
-    min-width: 0;
-    box-sizing: border-box;
-    padding: 32px;
-    border-radius: 18px;
-    background: var(--ink);
-    color: var(--on-dark);
+  const stand = () => {
+    const tab = tabs[current];
+    const glass = tab.querySelector('svg')!.getBoundingClientRect();
+    const box = list.getBoundingClientRect();
+    inspector.style.width = `${glass.width * 0.74}px`;
+    inspector.style.transform = `translate(${glass.left - box.left + glass.width * 0.34}px, ${glass.bottom - box.top}px) translateY(-100%)`;
+  };
+
+  const stop = () => inspector.classList.remove('walking', 'turned');
+  inspector.addEventListener('transitionend', (event) => {
+    if (event.target === inspector) stop();
+  });
+
+  const pick = (index: number) => {
+    const from = tabs[current].getBoundingClientRect();
+    current = (index + tabs.length) % tabs.length;
+    const to = tabs[current].getBoundingClientRect();
+    const distance = Math.hypot(to.x - from.x, to.y - from.y) / from.width;
+    if (distance > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      inspector.style.setProperty('--walk', `${Math.min(0.5 + distance * 0.2, 1.6)}s`);
+      inspector.classList.add('walking');
+      inspector.classList.toggle('turned', to.x < from.x);
+    }
+    tabs.forEach((tab, i) => {
+      tab.ariaSelected = String(i === current);
+      tab.tabIndex = i === current ? 0 : -1;
+      panels[i].hidden = i !== current;
+    });
+    stand();
+  };
+
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => pick(i)));
+  list.addEventListener('keydown', (event) => {
+    const next = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    pick(next);
+    tabs[current].focus();
+  });
+
+  pick(current);
+  // Fonts loading can change the height, so only a new width moves him
+  let width = list.clientWidth;
+  new ResizeObserver(() => {
+    if (list.clientWidth === width) return;
+    width = list.clientWidth;
+    stop();
+    stand();
+  }).observe(list);
+</script>
+
+<style>
+  .opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 372px;
+    gap: 32px clamp(32px, 5vw, 80px);
+    align-items: start;
+    padding-top: 22px;
+    padding-bottom: 28px;
   }
-  .title { margin-bottom: 18px; color: var(--on-dark-muted); font-family: var(--display); font-size: 15px; }
-  ul {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 0;
-    list-style: none;
-    font-size: 15px;
+  h1 { max-width: 10.2em; font-size: clamp(44px, 6.1vw, 88px); line-height: 0.98; letter-spacing: -0.02em; }
+  .lead { max-width: 34em; margin-top: 24px; font-size: 20px; line-height: 1.4; }
+
+  .lead-small { display: none; }
+
+  .roof { width: 100%; height: clamp(40px, 5vw, 72px); fill: var(--sky); }
+  .fascia { max-width: none; background: var(--white); color: var(--navy); font-weight: 600; font-size: 16px; line-height: 1.3; }
+  .fascia span { display: block; padding-block: 6px; }
+  .wall { padding-block: 32px clamp(48px, 6vw, 80px); background: var(--navy); color: var(--white); }
+
+  .windows { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
+  button {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    padding: 0 0 10px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 600 16px/1.2 var(--body);
+    cursor: pointer;
   }
-  li { display: flex; gap: 12px; justify-content: space-between; }
-  li:not(:last-child) { padding-bottom: 12px; border-bottom: 1px solid var(--on-dark-rule); }
-  .rating { font-weight: 600; }
-  .red { color: var(--red); }
-  .amber { color: var(--amber); }
-  .green { color: var(--green); }
-  .note { margin-top: 22px; color: var(--on-dark-muted); font-size: 13px; }
+  .name { margin-top: 12px; }
+  .rating { margin-top: 6px; color: var(--sky); font-weight: 500; }
+  button:hover .name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.25em; }
+  button[aria-selected='true'] .name { background: var(--marigold); box-shadow: 0 0 0 5px var(--marigold); color: var(--navy); text-decoration: none; }
+  .inspector { position: absolute; top: 0; left: 0; pointer-events: none; }
+  .walking { transition: transform var(--walk) cubic-bezier(0.45, 0.1, 0.4, 1); }
+  .turned > :global(svg) { scale: -1 1; }
+  button :global(.shine) { transition: opacity 0.2s; }
+  button:hover :global(.shine) { opacity: 0.45; }
+  button:active :global(.sill) { fill: var(--marigold); }
+
+  .ground { display: grid; grid-template-columns: 5fr 7fr; gap: 32px clamp(32px, 6vw, 96px); margin-top: 32px; }
+  .intro h2 { font-size: clamp(32px, 3.4vw, 46px); }
+  .intro p { margin-top: 14px; max-width: 30em; }
+  .panels { display: grid; gap: 32px; }
+  .panel h3 { font-size: 32px; color: var(--marigold); }
+  .panel > p { margin-top: 6px; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+  dt { color: var(--sky); }
+  dd { margin-top: 2px; font: 21px/1.25 var(--display); }
+
+  @media (max-width: 900px) {
+    .opening { grid-template-columns: 1fr; }
+    .windows { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 10px; }
+    .ground { grid-template-columns: 1fr; margin-top: 24px; }
+    .panels { order: -1; }
+  }
+  @media (max-width: 480px) {
+    /* On phones the introduction moves below the windows, so the building shows sooner */
+    .lead { display: none; }
+    .intro .lead-small { display: block; margin: 0 0 28px; font-size: 20px; line-height: 1.4; }
+    .opening { gap: 18px; padding-top: 6px; padding-bottom: 12px; }
+    h1 { font-size: clamp(30px, 9.4vw, 42px); }
+    .roof { height: 26px; }
+    .fascia { font-size: 15px; }
+    .fascia span { padding-block: 4px; }
+    .wall { padding-top: 14px; }
+    button[aria-selected='true'] .name { box-shadow: 0 0 0 3px var(--marigold); }
+    button { font-size: 14px; }
+    dl { grid-template-columns: 1fr; gap: 14px; }
+  }
+  @media (max-width: 385px) {
+    .windows { column-gap: 6px; }
+    button { grid-template-columns: minmax(0, 1fr); font-size: 12.5px; }
+  }
 </style>

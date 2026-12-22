@@ -1,87 +1,115 @@
 ---
-const plans = [
-  {
-    name: 'Essentials',
-    price: '£149',
-    features: ['Monthly Craft and plugin updates', 'Critical patches within 72 hours', 'Uptime monitoring and offsite backups', 'Yearly admin account review', 'Monthly report', '1 hour of development time'],
-  },
-  {
-    name: 'Secure',
-    price: '£299',
-    popular: true,
-    features: ['Everything in Essentials', 'Critical patches within 24 hours', 'Firewall and Cloudflare rules managed', 'Quarterly security re-check', 'Quarterly admin account review', '2 hours of development time'],
-  },
-  {
-    name: 'Secure Plus',
-    price: '£599',
-    features: ['Everything in Secure', 'Critical patches the same day', 'Server hardening and management', 'Full yearly audit', 'Help with Cyber Essentials and insurance forms', '4 hours of development time'],
-  },
+const plans = [{ name: 'Essentials', price: '£149' }, { name: 'Secure', price: '£299' }, { name: 'Secure Plus', price: '£599' }];
+const rows: [string, ...(string | boolean)[]][] = [
+  ['Critical patches', 'Within 72 hours', 'Within 24 hours', 'The same day'],
+  ['Development time', '1 hour', '2 hours', '4 hours'],
+  ['Admin account review', 'Yearly', 'Quarterly', 'Quarterly'],
+  ['Monthly Craft and plugin updates', true, true, true],
+  ['Uptime monitoring and offsite backups', true, true, true],
+  ['Monthly report', true, true, true],
+  ['Firewall and Cloudflare rules managed', false, true, true],
+  ['Quarterly security re-check', false, true, true],
+  ['Server hardening and management', false, false, true],
+  ['Full yearly audit', false, false, true],
+  ['Help with Cyber Essentials and insurance forms', false, false, true],
 ];
 ---
 <section id="pricing" class="wrap section">
   <h2>Simple, fixed pricing</h2>
   <div class="audit">
-    <div class="audit-text">
-      <h3>Security Audit · £595 one-off</h3>
-      <p>Report in 5 working days, plus a 30-minute walkthrough. The fee comes off your first three months of care.</p>
-    </div>
-    <a class="button" href="#book">Book an audit</a>
+    <h3>Security Audit <span class="dot">· </span><span class="fee">£595 one-off</span></h3>
+    <p>Report in 5 working days, plus a 30-minute walkthrough. The fee comes off your first three months of care.</p>
+    <a href="#book" data-request="Security audit">Book an audit</a>
   </div>
-  <div class="row">
-    {plans.map(({ name, price, popular, features }) => (
-      <div class:list={['card', { popular }]}>
-        {popular && <p class="flag">Most popular</p>}
-        <h3>{name}</h3>
-        <p class="price"><span class="amount">{price}</span><span class="per">{' / month'}</span></p>
-        <ul>{features.map((feature) => <li>{feature}</li>)}</ul>
-      </div>
-    ))}
+  <table role="table">
+    <caption>Monthly care plans</caption>
+    <thead role="rowgroup">
+      <tr role="row">
+        <td role="cell"></td>
+        {plans.map(({ name, price }, i) => (
+          <th role="columnheader" scope="col" class:list={{ pick: i === 1 }}>
+            <span class="plan">{name}</span>
+            <span class="price">{price}</span>
+            <span class="per">a month</span>
+            {i === 1 && <span class="popular">Most popular</span>}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {rows.map(([label, ...cells]) => (
+        <tr role="row">
+          <th role="rowheader" scope="row">{label}</th>
+          {cells.map((cell, i) => (
+            <td role="cell" class:list={{ pick: i === 1 }}>
+              {typeof cell === 'string' ? cell : cell
+                ? <svg viewBox="0 0 24 20" role="img" aria-label="Included"><path d="M0 11l5-5 5 5L20 0l4 4-14 16z" /></svg>
+                : <span class="no">Not included</span>}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <div class="next">
+    <p>Not sure which you need? Ask us on a free call.</p>
+    <a href="#book" data-request="Free">Ask for a free call</a>
   </div>
   <p class="note">Upgrades from Craft 3 or 4, and emergency clean-ups, are quoted separately. Agencies: ask about white-label rates.</p>
 </section>
 
 <style>
-  .audit {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 28px;
-    padding: 28px 32px;
-    border-radius: 16px;
-    background: var(--white);
-  }
-  .audit-text { flex: 1 1 420px; min-width: 0; }
-  .audit h3 { font-size: 24px; }
-  .audit p { margin-top: 6px; color: var(--text); }
-  .button { padding: 14px 22px; }
+  .audit { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 40px; align-items: center; margin-top: 36px; padding: 26px 30px; background: var(--navy); color: var(--white); }
+  .audit h3 { font-size: 28px; }
+  .audit a { padding: 11px 18px; border: 2px solid var(--white); font: 18px var(--display); text-decoration: none; }
+  .audit a:hover { background: var(--white); color: var(--navy); }
+  .audit a:focus-visible { outline-color: var(--white); }
 
-  .row { margin-top: 24px; }
-  .card h3 { font-size: 22px; }
-  .price { margin-top: 10px; }
-  .amount { font-family: var(--display); font-size: 44px; font-weight: 700; }
-  .per { color: var(--muted); }
-  ul {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 20px;
-    padding-left: 20px;
-    color: var(--text);
-  }
+  table { width: 100%; margin-top: 56px; border-collapse: collapse; background: var(--white); font-variant-numeric: tabular-nums; }
+  caption { padding-bottom: 18px; font: 32px/1.1 var(--display); text-align: left; }
+  th, td { padding: 13px 20px; text-align: left; vertical-align: middle; }
+  thead th { width: 21%; padding-block: 26px 20px; font-weight: 400; vertical-align: top; }
+  thead span { display: block; }
+  .plan { font: 26px/1.1 var(--display); }
+  .price { margin-top: 10px; font: 56px/1 var(--display); }
+  .per { margin-top: 4px; }
+  .popular { width: max-content; margin-top: 10px; padding: 2px 8px; background: var(--marigold); color: var(--navy); font-weight: 600; font-size: 16px; }
+  tbody th { padding-left: 30px; font-weight: 500; }
+  tbody tr:nth-child(odd) { background: #e6f1f5; }
+  tbody td { font-weight: 600; }
+  .pick { background: var(--navy); color: var(--white); }
+  tbody tr:nth-child(odd) .pick { background: #1b4870; }
+  td svg { width: 22px; fill: #2f7f68; }
+  .pick svg { fill: var(--marigold); }
+  .no { font-weight: 400; font-size: 16px; }
+  .next { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; margin-top: 36px; }
+  .next p { font: 28px/1.15 var(--display); }
+  .next a { padding: 17px 28px; background: var(--vermilion); color: var(--white); font: 22px var(--display); text-decoration: none; transition: background 0.2s; }
+  .next a:hover { background: var(--navy); }
+  .next a:active { background: var(--navy-deep); }
+  .note { margin-top: 22px; }
 
-  .popular { background: var(--ink); }
-  .popular h3, .popular .amount { color: var(--white); }
-  .popular .per { color: var(--on-dark-text); }
-  .popular ul { color: var(--on-dark); }
-  .flag {
-    margin-bottom: 8px;
-    color: var(--green);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  @media (max-width: 900px) {
+    .audit { grid-template-columns: 1fr; }
+    .audit a { justify-self: start; }
+    .dot { display: none; }
+    .fee { display: block; }
   }
-  .note { margin-top: 20px; color: var(--muted); font-size: 15px; }
+  @media (max-width: 760px) {
+    table, thead, tbody, caption { display: block; }
+    table { background: none; }
+    thead, tbody { background: var(--white); }
+    tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    thead { position: sticky; top: 0; z-index: 1; }
+    thead td { display: none; }
+    thead th { width: auto; padding: 16px 10px; }
+    .plan { min-height: 2.2em; font-size: 19px; }
+    .price { font-size: 32px; }
+    .popular { width: auto; padding-inline: 4px; font-size: 14px; }
+    tbody th { grid-column: 1 / -1; padding: 12px 10px 6px; font-weight: 600; }
+    tbody td { padding: 8px 10px 12px; font-size: 16px; }
+    .no { font-size: 15px; }
+    tbody .pick, tbody tr:nth-child(odd) .pick { background: var(--sky); color: inherit; }
+    tbody .pick svg { fill: #2f7f68; }
+  }
 </style>

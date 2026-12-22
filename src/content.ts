@@ -1,0 +1,27 @@
+export type Rating = 'red' | 'amber' | 'green';
+
+export interface Check {
+  title: string;
+  covers: string;
+  /** Illustrative only: always shown on the page as an example. */
+  rating: Rating;
+  finding: string;
+  fix: string;
+}
+
+export const checks: Check[] = [
+  { title: 'Craft and plugins', covers: 'Supported version, known CVEs, abandoned plugins', rating: 'amber', finding: 'One plugin is no longer maintained.', fix: 'Replace the unmaintained plugin.' },
+  { title: 'Configuration', covers: 'Dev mode, admin changes, security key, exposed values', rating: 'amber', finding: 'Settings can be changed on the live site.', fix: 'Turn off admin changes in production.' },
+  { title: 'Users and access', covers: 'Admin count, stale accounts, permissions, 2FA', rating: 'red', finding: 'Former staff can still log in as admins.', fix: 'Remove old accounts and turn on 2FA.' },
+  { title: 'Server and hosting', covers: 'PHP version, file permissions, TLS, security headers', rating: 'green', finding: 'The server is up to date.', fix: 'Nothing to do. Check again next time.' },
+  { title: 'Edge protection', covers: 'Firewall, bot rules, login rate limits', rating: 'green', finding: 'Repeated login attempts are blocked.', fix: 'Nothing to do. Check again next time.' },
+  { title: 'Backups', covers: 'Offsite copies and a restore actually tested', rating: 'red', finding: 'Nobody has tried restoring a backup.', fix: 'Run a test restore and keep copies offsite.' },
+  { title: 'Signs of compromise', covers: 'Unknown admins, changed templates, stray files', rating: 'green', finding: 'No unknown admins or stray files.', fix: 'Nothing to do. Check again next time.' },
+  { title: 'Monitoring', covers: 'Uptime, error logs, alerts on new admin users', rating: 'amber', finding: 'No alert when a new admin is added.', fix: 'Set up alerts for new admin users.' },
+];
+
+/**
+ * Real client quotes, used with permission. The section stays off the page
+ * until there is at least one.
+ */
+export const quotes: { text: string; name: string; organisation: string }[] = [];
