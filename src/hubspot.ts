@@ -1,21 +1,21 @@
 const PORTAL_ID = '149836635';
-const FORM_ID = import.meta.env.PUBLIC_HUBSPOT_FORM_ID;
+const FORM_ID = 'd501af57-bf6e-4476-bab0-84f0e9c2ec3b';
+
+// HubSpot property types: 0-1 is the contact, 0-2 is their company
+const FIELDS = [
+  { input: 'name', objectTypeId: '0-1', name: 'firstname' },
+  { input: 'email', objectTypeId: '0-1', name: 'email' },
+  { input: 'website', objectTypeId: '0-2', name: 'website' },
+  { input: 'craft_version', objectTypeId: '0-1', name: 'craft_version' },
+];
 
 /**
- * Sends an enquiry to HubSpot. The HubSpot form needs these contact fields:
- * firstname, email, website and message.
+ * Sends an enquiry to HubSpot. FIELDS must match the fields on the HubSpot form.
+ * The form has no field for the type of request, so that goes in the page name,
+ * which HubSpot shows with each submission.
  */
 async function submit(data: FormData) {
-  if (!FORM_ID) throw new Error('PUBLIC_HUBSPOT_FORM_ID is not set');
-
   const text = (name: string) => String(data.get(name) ?? '').trim();
-  const version = text('craft_version');
-  const values = {
-    firstname: text('name'),
-    email: text('email'),
-    website: text('website'),
-    message: `Asked for: ${text('request')}${version ? `\nCraft version: ${version}` : ''}`,
-  };
 
   const response = await fetch(
     `https://api-eu1.hsforms.com/submissions/v3/integration/submit/${PORTAL_ID}/${FORM_ID}`,
@@ -23,10 +23,12 @@ async function submit(data: FormData) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        fields: Object.entries(values)
-          .filter(([, value]) => value)
-          .map(([name, value]) => ({ objectTypeId: '0-1', name, value })),
-        context: { pageUri: location.origin + location.pathname, pageName: document.title },
+        fields: FIELDS.map(({ input, objectTypeId, name }) => ({ objectTypeId, name, value: text(input) }))
+          .filter(({ value }) => value),
+        context: {
+          pageUri: location.origin + location.pathname,
+          pageName: `MODE Care: ${text('request')}`,
+        },
       }),
     },
   );

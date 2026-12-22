@@ -31,7 +31,7 @@ Security-led care from the person who does the work. Hardening (accounts, config
 - Craft 4 security fixes ended 30 April 2026; Craft 3 two years earlier.
 - Static Astro site for Cloudflare Pages. A strict CSP in `public/_headers` allows only same-origin assets, no inline styles or scripts, and requests to HubSpot's EU form endpoint.
 - Enquiries from both forms go to one HubSpot form (We Are Mode account, EU-hosted).
-- Undecided: the HubSpot form ID, privacy notice, a second contact route, how calls are scheduled, production domain.
+- Undecided: privacy notice, a second contact route, how calls are scheduled, production domain.
 
 ## Brand Commitments
 - Name: MODE Care, a service of We Are Mode Ltd, London (wearemode.co).

@@ -25,13 +25,7 @@ To deploy from your machine instead: `npm run build && npx wrangler pages deploy
 
 ## HubSpot form
 
-Both forms on the page send to one HubSpot form (`src/hubspot.ts`).
-
-1. In HubSpot, create an embedded form with four contact fields: First name, Email, Website URL and Message. Make only Email required; the short form at the top doesn't ask for a name.
-2. Copy the form's ID.
-3. Set `PUBLIC_HUBSPOT_FORM_ID` in Cloudflare Pages, and in a local `.env` (see `.env.example`). Rebuild after changing it.
-
-Cloudflare builds of `main` stop with an error until it's set. Local and preview builds still work, but their forms can't send. The type of request and Craft version arrive in the Message field.
+Both forms on the page send to one HubSpot form. Its ID and the field names are in `src/hubspot.ts`; if you change the fields in HubSpot, change them there too. The type of request (free call or audit) shows as the page name on each submission.
 
 ## Layout
 

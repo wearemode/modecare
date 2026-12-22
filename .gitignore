@@ -6,4 +6,3 @@ dist/
 .env.*
 .dev.vars
 .DS_Store
-!.env.example
