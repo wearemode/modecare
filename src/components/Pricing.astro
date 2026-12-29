@@ -1,5 +1,6 @@
 ---
-const plans = [{ name: 'Essentials', price: '£149' }, { name: 'Secure', price: '£299' }, { name: 'Secure Plus', price: '£599' }];
+import { audit, plans } from '../content';
+
 const rows: [string, ...(string | boolean)[]][] = [
   ['Critical patches', 'Within 72 hours', 'Within 24 hours', 'The same day'],
   ['Development time', '1 hour', '2 hours', '4 hours'],
@@ -17,7 +18,7 @@ const rows: [string, ...(string | boolean)[]][] = [
 <section id="pricing" class="wrap section">
   <h2>Simple, fixed pricing</h2>
   <div class="audit">
-    <h3>Security Audit <span class="dot">· </span><span class="fee">£595 one-off</span></h3>
+    <h3>{audit.name} <span class="dot">· </span><span class="fee">£{audit.price} one-off</span></h3>
     <p>Report in 5 working days, plus a 30-minute walkthrough. The fee comes off your first three months of care.</p>
     <a href="#book" data-request="Security audit">Book an audit</a>
   </div>
@@ -29,7 +30,7 @@ const rows: [string, ...(string | boolean)[]][] = [
         {plans.map(({ name, price }, i) => (
           <th role="columnheader" scope="col" class:list={{ pick: i === 1 }}>
             <span class="plan">{name}</span>
-            <span class="price">{price}</span>
+            <span class="price">£{price}</span>
             <span class="per">a month</span>
             {i === 1 && <span class="popular">Most popular</span>}
           </th>

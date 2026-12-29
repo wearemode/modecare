@@ -12,6 +12,7 @@ interface Props {
 
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL('/share.png', Astro.site).href;
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -24,11 +25,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       <Fragment>
         <link rel="canonical" href={canonical} />
         <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={shareImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="MODE Care: Craft CMS security, audits and care. An inspector shines a torch along a row of windows." />
+        <meta name="twitter:card" content="summary_large_image" />
       </Fragment>
     )}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MODE Care" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <slot name="head" />
     <meta name="theme-color" content="#f4b52e" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
