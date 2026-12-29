@@ -11,11 +11,50 @@ import About from '../components/About.astro';
 import Questions from '../components/Questions.astro';
 import Book from '../components/Book.astro';
 import Footer from '../components/Footer.astro';
+import { audit, plans } from '../content';
+
+const home = new URL('/', Astro.site).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${home}#business`,
+  name: 'MODE Care',
+  description: 'Security audits, hardening and monthly care for Craft CMS websites.',
+  url: home,
+  image: new URL('/share.png', Astro.site).href,
+  address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' },
+  parentOrganization: { '@type': 'Organization', name: 'We Are Mode Ltd', url: 'https://wearemode.co' },
+  founder: { '@type': 'Person', name: 'Simon Davies' },
+  makesOffer: [
+    {
+      '@type': 'Offer',
+      name: audit.name,
+      url: `${home}#pricing`,
+      price: audit.price,
+      priceCurrency: 'GBP',
+      itemOffered: { '@type': 'Service', name: `Craft CMS ${audit.name}` },
+    },
+    ...plans.map(({ name, price }) => ({
+      '@type': 'Offer',
+      name: `${name} care plan`,
+      url: `${home}#pricing`,
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price,
+        priceCurrency: 'GBP',
+        unitCode: 'MON',
+        unitText: 'month',
+      },
+      itemOffered: { '@type': 'Service', name: `Craft CMS ${name} care plan` },
+    })),
+  ],
+};
 ---
 <Layout
-  title="MODE Care — security and care for Craft CMS"
-  description="Security-led Craft care from a London developer with 18 years' experience. Start with a fixed-price audit, then let us keep you safe every month."
+  title="Craft CMS Security, Audits and Care Plans | MODE Care"
+  description="Craft CMS security from a London developer. Fixed-price £595 audit with a report in 5 working days, then monthly patching and monitoring from £149."
 >
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <Header />
   <main>
     <Hero />

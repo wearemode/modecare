@@ -1,5 +1,13 @@
 export const email = 'simon@wearemode.co';
 
+/** Prices in pounds, shown in the pricing table and in the structured data */
+export const audit = { name: 'Security Audit', price: 595 };
+export const plans = [
+  { name: 'Essentials', price: 149 },
+  { name: 'Secure', price: 299 },
+  { name: 'Secure Plus', price: 599 },
+];
+
 export type Rating = 'red' | 'amber' | 'green';
 
 export interface Check {

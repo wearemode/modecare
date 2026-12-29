@@ -35,4 +35,5 @@ Both forms on the page send to one HubSpot form. Its ID and the field names are 
 - `src/components/`: sections, with their content and styles
 - `src/styles/global.css`: colours, type and shared styles
 - `PRODUCT.md`, `DESIGN.md`, `.impeccable/`: product facts and design record
+- `public/share.png`: the image shown when the site is shared, a 1200 by 630 screenshot of `design/share-image.html`
 - `design/`: the original mockup, for reference only (not built or deployed)
