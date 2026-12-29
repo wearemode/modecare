@@ -30,6 +30,7 @@ Both forms on the page send to one HubSpot form. Its ID and the field names are 
 ## Layout
 
 - `src/pages/index.astro`: the page, one component per section
+- `src/pages/404.astro`: the not-found page, which Cloudflare Pages serves for any unknown address
 - `src/content.ts`: the eight checks, their example ratings, and client quotes (hidden until there is one)
 - `src/components/`: sections, with their content and styles
 - `src/styles/global.css`: colours, type and shared styles
