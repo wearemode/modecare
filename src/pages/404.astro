@@ -1,0 +1,138 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Inspector from '../components/Inspector.astro';
+import Window from '../components/Window.astro';
+import Footer from '../components/Footer.astro';
+import { email } from '../content';
+
+const before = [
+  { name: 'How it works', href: '/#how' },
+  { name: 'The audit', href: '/#audit' },
+];
+const after = [
+  { name: 'Pricing', href: '/#pricing' },
+  { name: 'About', href: '/#about' },
+  { name: 'Book a call', href: '/#book' },
+];
+
+// Each course is [x, width] pairs across the 138px opening, alternately staggered
+const courses = Array.from({ length: 10 }, (_, row) =>
+  row % 2 ? [[0, 21], [24, 43], [70, 43], [116, 22]] : [[0, 44], [47, 44], [94, 44]],
+);
+---
+<Layout
+  title="MODE Care — page not found"
+  description="There's no page at this address. Find your way back to MODE Care."
+  noindex
+>
+  <div class="page">
+    <Header />
+    <main>
+      <div class="wrap opening">
+        <h1>There's no page at this address.</h1>
+        <div class="help">
+          <p class="lead">It may have moved, or the link may have a typing mistake. Every other window below opens.</p>
+          <a class="home" href="/">Go to the home page</a>
+          <p>Followed a link from our site? Tell us at <a href={`mailto:${email}`}>{email}</a>.</p>
+        </div>
+      </div>
+
+      <div class="building on-dark">
+        <svg class="roof" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M64 100L720 0l656 100z" /></svg>
+        <nav class="wall" aria-label="Pages you can open">
+          <ul class="wrap">
+            {before.map(({ name, href }) => (
+              <li><a href={href}><Window /><span class="name">{name}</span></a></li>
+            ))}
+            <li class="bricked">
+              <div class="scene">
+                <svg viewBox="0 0 154 186" aria-hidden="true">
+                  <path class="mortar" d="M8 0h138v170H8z" />
+                  {courses.map((course, row) => course.map(([x, width]) => (
+                    <rect class="brick" x={8 + x} y={row * 17} width={width} height="14" />
+                  )))}
+                  <path class="sill" d="M0 170h154v16H0z" />
+                </svg>
+                <div class="inspector"><Inspector holding="torch" /></div>
+              </div>
+              <span class="name">No page here</span>
+            </li>
+            {after.map(({ name, href }) => (
+              <li><a href={href}><Window /><span class="name">{name}</span></a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </main>
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  /* The building grows to meet the footer, so no marigold shows below it */
+  .page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+  main, .building { flex: 1; display: flex; flex-direction: column; }
+
+  .opening {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px clamp(32px, 6vw, 96px);
+    align-items: end;
+    padding-top: 22px;
+    padding-bottom: 28px;
+  }
+  h1 { max-width: 7.5em; font-size: clamp(44px, 6.1vw, 88px); line-height: 0.98; letter-spacing: -0.02em; }
+  .lead { font-size: 20px; line-height: 1.4; }
+  .home {
+    display: inline-block;
+    margin-block: 20px 16px;
+    padding: 17px 28px;
+    background: var(--vermilion);
+    color: var(--white);
+    font: 22px/1.1 var(--display);
+    text-decoration: none;
+  }
+  .home:hover { background: var(--navy); }
+  .home:active { background: var(--navy-deep); }
+
+  .roof { flex: none; width: 100%; height: clamp(40px, 5vw, 72px); fill: var(--sky); }
+  .fascia { max-width: none; background: var(--white); font-weight: 600; font-size: 16px; line-height: 1.3; }
+  .fascia span { display: block; padding-block: 6px; overflow-wrap: anywhere; }
+  .wall { flex: 1; padding-block: 32px clamp(40px, 5vw, 72px); background: var(--navy); color: var(--white); }
+
+  ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px clamp(10px, 1.7vw, 24px); }
+  li { text-align: center; font-weight: 600; line-height: 1.2; }
+  li a { display: block; text-decoration: none; }
+  .name { display: inline-block; margin-top: 14px; }
+  a:hover .name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.25em; }
+  a :global(.shine) { transition: opacity 0.2s; }
+  a:hover :global(.shine) { opacity: 0.45; }
+  a:active :global(.sill) { fill: var(--marigold); }
+
+  .scene { position: relative; }
+  .scene > svg { width: 100%; height: auto; }
+  .bricked .name { background: var(--marigold); box-shadow: 0 0 0 5px var(--marigold); color: var(--navy); }
+  .mortar { fill: var(--navy); }
+  .brick { fill: var(--vermilion); }
+  .sill { fill: var(--white); }
+  /* The sill is 16/186 of the window's height, and he stands on its top edge */
+  .inspector { position: absolute; bottom: calc(100% * 16 / 186); left: -4%; width: 47%; pointer-events: none; }
+
+  @media (max-width: 900px) {
+    .opening { grid-template-columns: 1fr; }
+    li { font-size: 16px; }
+  }
+  @media (max-width: 700px) {
+    ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    .opening { gap: 16px; padding-top: 6px; padding-bottom: 12px; }
+    h1 { font-size: clamp(30px, 9.4vw, 42px); }
+    .roof { height: 26px; }
+    .fascia { font-size: 15px; }
+    .wall { padding-top: 20px; }
+    li { font-size: 15px; }
+    .bricked .name { box-shadow: 0 0 0 3px var(--marigold); }
+  }
+</style>

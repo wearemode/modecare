@@ -1,6 +1,7 @@
 ---
 import type { Rating } from '../content';
-interface Props { rating: Rating }
+/** Without a rating the glass is plain pale blue */
+interface Props { rating?: Rating }
 const { rating } = Astro.props;
 ---
 <svg class:list={['window', rating]} viewBox="0 0 154 186" aria-hidden="true">
@@ -15,7 +16,7 @@ const { rating } = Astro.props;
   .red { --glass: var(--red); }
   .amber { --glass: var(--marigold); }
   .green { --glass: var(--green); }
-  .glass { fill: var(--glass); }
+  .glass { fill: var(--glass, var(--sky)); }
   .shine { fill: var(--white); opacity: 0.2; }
   .frame { fill: var(--navy); }
   .sill { fill: var(--white); }
