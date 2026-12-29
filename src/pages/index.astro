@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import UrgentStrip from '../components/UrgentStrip.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Why from '../components/Why.astro';
@@ -12,6 +13,13 @@ import Questions from '../components/Questions.astro';
 import Book from '../components/Book.astro';
 import Footer from '../components/Footer.astro';
 import { audit, plans } from '../content';
+
+const questions = [
+  { q: 'Do you host the site?', a: "We can, but we don't have to. We work with your existing host, or move you to a hardened server on Secure Plus." },
+  { q: "What if we've already been hacked?", a: 'Get in touch straight away. Emergency clean-up is quoted on the spot, then we close the hole it came through.' },
+  { q: "We're still on Craft 3 or 4. Can you help?", a: 'Yes. The audit shows what an upgrade to Craft 5 involves, and we quote it as a fixed project.' },
+  { q: 'Will you sign an NDA?', a: 'Yes, before we look at anything.' },
+];
 
 const home = new URL('/', Astro.site).href;
 const structuredData = {
@@ -55,6 +63,7 @@ const structuredData = {
   description="Craft CMS security from a London developer. Fixed-price £595 audit with a report in 5 working days, then monthly patching and monitoring from £149."
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <UrgentStrip />
   <Header />
   <main>
     <Hero />
@@ -64,7 +73,7 @@ const structuredData = {
     <Pricing />
     <WhoFor />
     <About />
-    <Questions />
+    <Questions questions={questions} />
     <Book />
   </main>
   <Footer />

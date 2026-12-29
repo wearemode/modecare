@@ -1,0 +1,193 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Inspector from '../components/Inspector.astro';
+import Window from '../components/Window.astro';
+import Questions from '../components/Questions.astro';
+import Footer from '../components/Footer.astro';
+import { emergency, plans } from '../content';
+
+const { phone, startingPrice, example } = emergency;
+const craftGuidance = 'https://craftcms.com/knowledge-base/craft-cms-cve-2025-32432';
+
+const signs = [
+  "Spam pages or links you didn't publish",
+  'Visitors sent to another website',
+  "Admin users you don't recognise",
+  'A Google or browser warning about your site',
+  "Files nobody can explain, often in upload folders",
+  'Your host reports spam or odd traffic, or suspends the site',
+];
+
+const first = [
+  { title: 'Block public access at the web server', text: "Automated attacks can reinfect a site within seconds of it being cleaned. Craft's own offline setting isn't enough, because Craft still answers requests." },
+  { title: 'Keep a copy of the files, database and logs', text: 'Do this before anything is deleted. It is the evidence of what happened and how they got in.' },
+  { title: 'Redeploy from code you trust', text: "Use a fresh server and a copy from source control that you know is clean. Check upload folders separately, as they aren't in source control." },
+  { title: 'Update Craft and plugins', text: 'Install the patched version of everything before the site is public again.' },
+  { title: 'Change the security key, database password and API keys', text: 'Assume every secret the site could read has been copied, including those for payment, email and file storage.' },
+  { title: 'Force password resets', text: 'Make every user choose a new password, and remove any account nobody can vouch for.' },
+  { title: 'Reopen the site', text: 'Only when the steps above are done. Then watch the logs and the list of admin users closely.' },
+];
+
+const cleanup = [
+  { title: 'We talk and I quote', text: "Tell me what you've seen and who hosts the site. I quote on the spot, and I'll sign an NDA before I look at anything." },
+  { title: 'Find out what happened', text: 'I go through the files, database, users and logs to see what was changed and how they got in.' },
+  { title: 'Clean the site', text: "I remove what the attacker left, put back code we can trust, and update Craft and its plugins." },
+  { title: 'Close the way in', text: 'I fix the hole they used, change the keys and passwords, and tell you in plain English what I found.' },
+];
+
+const questions = [
+  { q: 'How do I know if my Craft CMS site has been hacked?', a: "Look for the signs above, then check the list of admin users, the upload folders and the server logs. Attack attempts in the logs don't prove a break-in on their own, only that someone tried. If you're not sure, ask us." },
+  { q: 'Should I take the site offline?', a: "Yes, if you believe it's been hacked. Block all access at the web server, which is what Craft advises. It protects your visitors and stops the site being reinfected while it's cleaned." },
+  { q: 'Can I just restore a backup?', a: "Not on its own. The backup may already contain the attacker's files, and it brings back the hole they used. A backup from before the break-in can help, as long as you update everything and change the keys and passwords before reopening." },
+  { q: 'How did they get in?', a: 'Common ways in are a flaw in Craft or a plugin that was never patched, a weak or stolen password, an old account and an exposed key. The logs and changed files are the best evidence, so keep a copy before you clean anything.' },
+  {
+    q: 'Do I need to tell the ICO or my insurer?',
+    a: "If personal data was involved and people are likely to be at risk, you must tell the ICO within 72 hours of becoming aware of it. You may have to tell those people too. If you decide not to report it, write down why. Check your insurance policy straight away, as it may set its own deadline. This isn't legal advice.",
+    link: { text: "Read the ICO's guide to data breaches", href: 'https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/' },
+  },
+  {
+    q: 'How do I get rid of a Google warning?',
+    a: 'Clean the site first. Then open Security issues in Google Search Console and request a review. Google says this can take from a few days to a few weeks.',
+    link: { text: "Read Google's guide to security issues", href: 'https://support.google.com/webmasters/answer/9044101' },
+  },
+];
+---
+<Layout
+  title="Hacked Craft CMS Site? Clean-up and Recovery | MODE Care"
+  description="Craft CMS site hacked? Get it cleaned and the way in closed by a UK developer who has cleaned up compromised Craft sites. Get in touch now for a quote."
+>
+  <Header />
+  <main>
+    <section class="wrap opening">
+      <div>
+        <h1>Craft CMS site hacked? Get it cleaned and the way in closed.</h1>
+        <p class="lead">If your Craft site is showing spam, redirecting visitors or has admin users you don't recognise, treat it as hacked. I'm Simon Davies. I've investigated and cleaned up compromised Craft sites, and you'll work with me directly. Emergency clean-up is quoted on the spot, then we close the hole it came through.</p>
+        {phone && (
+          <p class="phone"><a href={`tel:${phone.number.replace(/[^+\d]/g, '')}`}>Call {phone.number}</a><span>{phone.hours}</span></p>
+        )}
+      </div>
+      <div id="help"><EnquiryForm id="urgent" urgent /></div>
+    </section>
+
+    <section class="signs on-dark">
+      <div class="wrap section split">
+        <div class="copy">
+          <h2>Signs your Craft site has been hacked</h2>
+          <div class="night" aria-hidden="true">
+            <Window /><Window />
+            <div class="who"><Inspector holding="torch" /></div>
+          </div>
+        </div>
+        <ul>{signs.map((sign) => <li>{sign}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="first">
+      <div class="wrap section split">
+        <div>
+          <h2>What to do first</h2>
+          <p class="intro">Send this list to whoever looks after your site or server. If that's nobody, <a href="#help">ask us</a>.</p>
+          <p class="source">Based on <a href={craftGuidance}>Craft's own guidance</a>. Step 2 is our addition.</p>
+        </div>
+        <ol>{first.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      </div>
+    </section>
+
+    <section class="cleanup on-dark">
+      <div class="wrap section">
+        <h2>How the clean-up works</h2>
+        <ol>{cleanup.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      </div>
+    </section>
+
+    <section class="wrap section split">
+      <h2>What it costs</h2>
+      <div class="cost">
+        {startingPrice && <p class="from">From £{startingPrice}</p>}
+        <p>Emergency clean-up is quoted on the spot. The price depends on how far the attack went, how the site is hosted and whether there's clean code to go back to.</p>
+        <p>Once the site is clean, <a href="/#pricing">monthly care</a> starts at £{plans[0].price}. It covers updates, critical patches, monitoring and offsite backups.</p>
+        <a class="button" href="#help">Get urgent help</a>
+      </div>
+    </section>
+
+    {example && (
+      <section class="example">
+        <div class="wrap section split">
+          <h2>A recent clean-up</h2>
+          <div class="cost">{example.map((paragraph) => <p>{paragraph}</p>)}</div>
+        </div>
+      </section>
+    )}
+
+    <Questions questions={questions} />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 372px;
+    gap: 32px clamp(32px, 5vw, 80px);
+    align-items: start;
+    padding-top: 22px;
+    padding-bottom: clamp(48px, 6vw, 80px);
+  }
+  h1 { max-width: 10.2em; font-size: clamp(44px, 6.1vw, 88px); line-height: 0.98; letter-spacing: -0.02em; }
+  .lead { max-width: 34em; margin-top: 24px; font-size: 20px; line-height: 1.4; }
+  .phone { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 24px; font-weight: 600; }
+  .phone a, .button {
+    display: inline-block;
+    padding: 17px 28px;
+    background: var(--vermilion);
+    color: var(--white);
+    font: 22px/1.1 var(--display);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .phone a:hover, .button:hover { background: var(--navy); }
+  .phone a:active, .button:active { background: var(--navy-deep); }
+  #help { scroll-margin-top: 20px; }
+
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
+
+  .signs { background: var(--navy); color: var(--white); }
+  .copy { display: flex; flex-direction: column; height: 100%; }
+  .night { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: min(300px, 100%); margin-top: auto; padding-top: 40px; }
+  .who { position: absolute; bottom: 0; left: 6%; width: 34%; }
+  .signs li { padding-block: 10px; font: clamp(23px, 2.4vw, 34px)/1.15 var(--display); }
+
+  .first { background: var(--white); }
+  .intro { margin-top: 20px; font-size: 20px; }
+  .source { margin-top: 16px; }
+  .first ol { display: grid; gap: 28px; counter-reset: step; }
+  .first li { position: relative; padding-left: 60px; counter-increment: step; }
+  .first li::before { content: counter(step); position: absolute; top: 0; left: 0; color: var(--vermilion); font: 44px/0.8 var(--display); }
+  .first li p { margin-top: 6px; }
+
+  .cleanup { background: var(--vermilion); color: var(--white); }
+  .cleanup ol { display: grid; grid-template-columns: 1fr 1fr; gap: 44px clamp(32px, 6vw, 96px); margin-top: 48px; }
+  .cleanup h3 { font-size: 32px; }
+  .cleanup li p { max-width: 34em; margin-top: 8px; font-size: 19px; }
+
+  .cost { display: grid; gap: 18px; justify-items: start; font-size: 20px; }
+  .from { font: 56px/1 var(--display); }
+  .button { margin-top: 8px; }
+  .example { background: var(--white); }
+
+  @media (max-width: 900px) {
+    .opening, .split { grid-template-columns: 1fr; }
+    .night { display: none; }
+  }
+  @media (max-width: 760px) {
+    .cleanup ol { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
+  }
+  @media (max-width: 480px) {
+    .opening { gap: 18px; padding-top: 6px; }
+    h1 { font-size: clamp(30px, 9.4vw, 42px); }
+    .lead { margin-top: 16px; font-size: 18px; }
+    .first li { padding-left: 44px; }
+  }
+</style>

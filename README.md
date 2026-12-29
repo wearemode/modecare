@@ -25,11 +25,12 @@ To deploy from your machine instead: `npm run build && npx wrangler pages deploy
 
 ## HubSpot form
 
-Both forms on the page send to one HubSpot form. Its ID and the field names are in `src/hubspot.ts`; if you change the fields in HubSpot, change them there too. The type of request (free call or audit) shows as the page name on each submission.
+All the forms send to one HubSpot form. Its ID and the field names are in `src/hubspot.ts`; if you change the fields in HubSpot, change them there too. The type of request (free call, audit or emergency clean-up) shows as the page name on each submission.
 
 ## Layout
 
 - `src/pages/index.astro`: the page, one component per section
+- `src/pages/hacked-craft-cms.astro`: the hacked site page. Its phone number, starting price and example are in `src/content.ts` (each hidden until filled in)
 - `src/pages/404.astro`: the not-found page, which Cloudflare Pages serves for any unknown address
 - `src/content.ts`: the eight checks, their example ratings, and client quotes (hidden until there is one)
 - `src/components/`: sections, with their content and styles
