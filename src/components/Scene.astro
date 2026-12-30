@@ -1,0 +1,72 @@
+---
+/** One window with something happening at it, for the hacked site page */
+interface Props {
+  of: 'spam' | 'redirect' | 'stranger' | 'warning' | 'files' | 'shutter' | 'broken' | 'inspected' | 'reglazed' | 'locked';
+}
+const { of } = Astro.props;
+const smashed = of === 'broken' || of === 'inspected';
+---
+<svg viewBox="0 0 154 186" aria-hidden="true">
+  <path class="sky" d="M8 0h138v170H8z" />
+  <path class="shine" d="M8 0h64v76zM82 0h64v76zM82 86h64v84z" />
+  {of === 'stranger' && <Fragment>
+    <path class="navy" d="M64 170v-30q0-30 32-34h20q32 4 30 34v30z" />
+    <path class="navy" d="M84 66h42v28q0 20-21 20T84 94z" />
+    <path class="navy" d="M74 62h62v9H74zM85 40h40v24H85z" />
+    <path class="white" d="M89 90h11v7H89zM109 90h11v7h-11z" />
+  </Fragment>}
+  {of === 'reglazed' && <path class="hole" d="M82 86h64v84H82z" />}
+  {of !== 'shutter' && <path class="navy" d="M72 0h10v170H72zM8 76h138v10H8z" />}
+  {smashed && <Fragment>
+    <path class="hole" d="M58 52l22-16 10 14 26-12-8 26 24 12-24 10 10 30-28-14-12 26-10-26-30 14 10-30-26-6 26-12-8-26z" />
+    <path class="crack" d="M40 42L14 0M116 38L140 0M118 116L144 170M38 116L10 170" />
+  </Fragment>}
+  {of === 'spam' && <Fragment>
+    <path class="marigold" d="M16 14l54-7 8 62-54 7z" /><path class="navy" d="M26 24l34-4 1 8-34 4zM29 41l36-5 .7 5-36 5zM31 52l26-3 .7 5-26 3z" />
+    <path class="white" d="M72 44l60 9-9 60-60-9z" /><path class="vermilion" d="M82 56l38 6-3 20-38-6z" /><path class="navy" d="M76 88l38 6-.8 5-38-6z" />
+    <path class="vermilion" d="M20 96l48-5 6 58-48 5z" /><path class="white" d="M30 106l28-3 1 9-28 3zM33 123l32-3 .6 5-32 3zM34 133l22-2 .6 5-22 2z" />
+    <path class="marigold" d="M92 116l46-4 4 44-46 4z" /><path class="navy" d="M100 125l30-3 1 8-30 3zM102 140l26-2 .5 5-26 2z" />
+  </Fragment>}
+  {of === 'redirect' && <path class="marigold" d="M24 146V74q0-14 14-14h72V34l52 42-52 42V92H56v54z" />}
+  {of === 'warning' && <Fragment>
+    <path class="marigold" d="M77 18l66 118H11z" /><path class="navy" d="M70 58h14l-3 42h-8zM70 108h14v14H70z" />
+  </Fragment>}
+  {of === 'files' && <Fragment>
+    <path class="white" d="M34 60l68-8 8 60-68 8z" /><path class="navy" d="M46 70l40-5 .7 5-40 5zM48 81l30-4 .7 5-30 4z" />
+    <path class="marigold" d="M22 90h36l8 12h62v68H22z" /><path class="vermilion" d="M22 114h106v56H22z" />
+    <text x="75" y="160">?</text>
+  </Fragment>}
+  {of === 'shutter' && <Fragment>
+    <path class="white" d="M4 0h146v138H4z" />
+    <path class="slat" d="M4 22h146M4 45h146M4 68h146M4 91h146M4 114h146" />
+    <path class="navy" d="M4 138h146v10H4z" />
+    <path class="hasp" d="M65 130v-14q0-13 12-13t12 13v14" /><path class="marigold" d="M56 126h42v34H56z" /><path class="navy" d="M74 137h6v13h-6z" />
+  </Fragment>}
+  {of === 'inspected' && <Fragment>
+    <path class="handle" d="M106 112l36 44" />
+    <circle class="lens" cx="80" cy="82" r="40" />
+  </Fragment>}
+  {of === 'locked' && <Fragment>
+    <path class="hasp" d="M57 84V68q0-21 20-21t20 21v16" /><path class="marigold" d="M44 80h66v52H44z" />
+    <path class="navy" d="M77 92a9 9 0 0 1 4 17v11h-8v-11a9 9 0 0 1 4-17z" />
+  </Fragment>}
+  <path class="white" d="M0 170h154v16H0z" />
+</svg>
+
+<style>
+  svg { width: 100%; height: auto; overflow: visible; }
+  .sky { fill: var(--sky); }
+  .shine { fill: var(--white); opacity: 0.2; }
+  .navy { fill: var(--navy); }
+  .hole { fill: var(--navy-deep); }
+  .white { fill: var(--white); }
+  .marigold { fill: var(--marigold); }
+  .vermilion { fill: var(--vermilion); }
+  .crack, .slat, .hasp, .handle, .lens { fill: none; stroke: var(--navy); }
+  .crack { stroke-width: 2.5; }
+  .slat { stroke-width: 3; }
+  .hasp { stroke-width: 9; }
+  .handle { stroke: var(--marigold); stroke-width: 14; }
+  .lens { fill: rgb(255 255 255 / 0.3); stroke: var(--marigold); stroke-width: 9; }
+  text { font: 54px var(--display); fill: var(--white); text-anchor: middle; }
+</style>

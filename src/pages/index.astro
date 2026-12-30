@@ -14,13 +14,6 @@ import Book from '../components/Book.astro';
 import Footer from '../components/Footer.astro';
 import { audit, plans } from '../content';
 
-const questions = [
-  { q: 'Do you host the site?', a: "We can, but we don't have to. We work with your existing host, or move you to a hardened server on Secure Plus." },
-  { q: "What if we've already been hacked?", a: 'Get in touch straight away. Emergency clean-up is quoted on the spot, then we close the hole it came through.' },
-  { q: "We're still on Craft 3 or 4. Can you help?", a: 'Yes. The audit shows what an upgrade to Craft 5 involves, and we quote it as a fixed project.' },
-  { q: 'Will you sign an NDA?', a: 'Yes, before we look at anything.' },
-];
-
 const home = new URL('/', Astro.site).href;
 const structuredData = {
   '@context': 'https://schema.org',
@@ -73,7 +66,7 @@ const structuredData = {
     <Pricing />
     <WhoFor />
     <About />
-    <Questions questions={questions} />
+    <Questions />
     <Book />
   </main>
   <Footer />

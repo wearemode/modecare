@@ -1,13 +1,15 @@
 ---
-interface Props { questions: { q: string; a: string; link?: { text: string; href: string } }[] }
-const { questions } = Astro.props;
+const questions = [
+  { q: 'Do you host the site?', a: "We can, but we don't have to. We work with your existing host, or move you to a hardened server on Secure Plus." },
+  { q: "What if we've already been hacked?", a: 'Get in touch straight away. Emergency clean-up is quoted on the spot, then we close the hole it came through.' },
+  { q: "We're still on Craft 3 or 4. Can you help?", a: 'Yes. The audit shows what an upgrade to Craft 5 involves, and we quote it as a fixed project.' },
+  { q: 'Will you sign an NDA?', a: 'Yes, before we look at anything.' },
+];
 ---
 <section class="questions">
   <div class="wrap section">
     <h2>Questions</h2>
-    <dl>{questions.map(({ q, a, link }) => (
-      <div><dt>{q}</dt><dd>{a}{link && <Fragment> <a href={link.href}>{link.text}</a>.</Fragment>}</dd></div>
-    ))}</dl>
+    <dl>{questions.map(({ q, a }) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
   </div>
 </section>
 
