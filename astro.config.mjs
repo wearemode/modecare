@@ -6,6 +6,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://www.modecare.co.uk',
   integrations: [sitemap()],
-  build: { inlineStylesheets: 'never' },
+  // Page addresses have no slash at the end, such as /hacked-craft-cms
+  trailingSlash: 'never',
+  build: { inlineStylesheets: 'never', format: 'file' },
   vite: { build: { assetsInlineLimit: 0 } },
 });

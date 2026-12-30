@@ -1,12 +1,15 @@
 ---
 import { email } from '../content';
 
-interface Props { id: string; full?: boolean }
-const { id, full = false } = Astro.props;
+interface Props { id: string; full?: boolean; urgent?: boolean }
+const { id, full = false, urgent = false } = Astro.props;
+const request = urgent ? 'Emergency clean-up' : 'Free 15-minute call';
+const heading = urgent ? 'Get urgent help' : full ? 'Tell us about your site' : request;
+const action = urgent ? 'Ask for urgent help' : full ? 'Send my request' : 'Ask for a free call';
 ---
 <div class="paper">
   <form method="post" data-enquiry>
-    <h2 id={`${id}-title`}>{full ? 'Tell us about your site' : 'Free 15-minute call'}</h2>
+    <h2 id={`${id}-title`}>{heading}</h2>
     {full ? (
       <fieldset>
         <legend>What would you like?</legend>
@@ -15,7 +18,7 @@ const { id, full = false } = Astro.props;
       </fieldset>
       <label>Name<input type="text" name="name" autocomplete="name" aria-describedby={`${id}-name`} required /><span class="wrong" id={`${id}-name`} hidden>Enter your name.</span></label>
     ) : (
-      <input type="hidden" name="request" value="Free 15-minute call" />
+      <input type="hidden" name="request" value={request} />
     )}
     <label>Email<input type="email" name="email" autocomplete="email" aria-describedby={`${id}-email`} required /><span class="wrong" id={`${id}-email`} hidden>Enter an email address, like name@example.org.</span></label>
     <label>Website address<input type="text" name="website" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" aria-describedby={`${id}-website`} required /><span class="wrong" id={`${id}-website`} hidden>Enter your website address, like example.org.</span></label>
@@ -28,7 +31,7 @@ const { id, full = false } = Astro.props;
       </select></label>
     )}
     <p class="error" role="alert" data-error hidden>Sorry, that didn't send. Please try again, or email <a href={`mailto:${email}`}>{email}</a>.</p>
-    <button type="submit" disabled>{full ? 'Send my request' : 'Ask for a free call'}</button>
+    <button type="submit" disabled>{action}</button>
     <noscript><p>This form needs JavaScript turned on. You can email <a href={`mailto:${email}`}>{email}</a> instead.</p></noscript>
   </form>
   <div class="done" tabindex="-1" data-done hidden>
