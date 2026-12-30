@@ -66,7 +66,7 @@ const questions = [
         <div class="pane about">
           <p class="lead">If your Craft site is showing spam, redirecting visitors or has admin users you don't recognise, treat it as hacked. I'm Simon Davies. I've investigated and cleaned up compromised Craft sites, and you'll work with me directly. Emergency clean-up is quoted on the spot, then we close the hole it came through.</p>
           {phone && (
-            <p class="phone"><a href={`tel:${phone.number.replace(/[^+\d]/g, '')}`}>Call {phone.number}</a><span>{phone.hours}</span></p>
+            <p class="phone"><a href={`tel:${phone.number.replace(/[^+\d]/g, '')}`}>Call {phone.number}</a>{phone.hours && <span>{phone.hours}</span>}</p>
           )}
         </div>
         <!-- Mends itself when the form has been sent -->

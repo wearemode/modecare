@@ -13,12 +13,15 @@ export const plans = [
  * The example must be a real clean-up, anonymised, with the client's permission.
  */
 export const emergency: {
-  phone?: { number: string; hours: string };
+  phone?: { number: string; hours?: string };
   /** In pounds */
   startingPrice?: number;
   /** One string per paragraph */
   example?: string[];
-} = {};
+} = {
+  phone: { number: '+44 7846 400933', hours: 'Monday to Friday, 9am to 6pm' },
+  startingPrice: 195,
+};
 
 export type Rating = 'red' | 'amber' | 'green';
 
