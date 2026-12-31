@@ -31,6 +31,7 @@ All the forms send to one HubSpot form. Its ID and the field names are in `src/h
 
 - `src/pages/index.astro`: the page, one component per section
 - `src/pages/hacked-craft-cms.astro`: the hacked site page. Its phone number, starting price and example are in `src/content.ts` (each hidden until filled in)
+- `src/pages/guides/`: the guides and their index. To add one, make its page here and add it to `guides` in `src/content.ts`, which holds its title, description and dates
 - `src/pages/404.astro`: the not-found page, which Cloudflare Pages serves for any unknown address
 - `src/content.ts`: the eight checks, their example ratings, and client quotes (hidden until there is one)
 - `src/components/`: sections, with their content and styles

@@ -1,7 +1,7 @@
 ---
-/** One window with something happening at it, for the hacked site page */
+/** One window with something happening at it, for the hacked site page and the guides */
 interface Props {
-  of: 'spam' | 'redirect' | 'stranger' | 'warning' | 'files' | 'shutter' | 'broken' | 'inspected' | 'reglazed' | 'locked';
+  of: 'spam' | 'redirect' | 'stranger' | 'warning' | 'files' | 'shutter' | 'broken' | 'inspected' | 'reglazed' | 'locked' | 'open';
 }
 const { of } = Astro.props;
 const smashed = of === 'broken' || of === 'inspected';
@@ -49,6 +49,14 @@ const smashed = of === 'broken' || of === 'inspected';
   {of === 'locked' && <Fragment>
     <path class="hasp" d="M57 84V68q0-21 20-21t20 21v16" /><path class="marigold" d="M44 80h66v52H44z" />
     <path class="navy" d="M77 92a9 9 0 0 1 4 17v11h-8v-11a9 9 0 0 1 4-17z" />
+  </Fragment>}
+  {of === 'open' && <Fragment>
+    <!-- The lower half is pushed up, with a filing cabinet in reach -->
+    <path class="hole" d="M8 86h138v84H8z" />
+    <path class="marigold" d="M42 100h70v70H42z" /><path class="navy" d="M42 134h70v4H42zM68 150h18v6H68z" />
+    <path class="white" d="M50 92l40-5 4 24-40 5z" /><path class="navy" d="M57 97l26-3 .6 4-26 3z" />
+    <path class="vermilion" d="M34 108h86v24H34z" /><path class="white" d="M66 117h22v6H66z" />
+    <path class="navy" d="M8 58h138v10H8z" />
   </Fragment>}
   <path class="white" d="M0 170h154v16H0z" />
 </svg>

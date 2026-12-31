@@ -1,0 +1,222 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import Inspector from '../../components/Inspector.astro';
+import Scene from '../../components/Scene.astro';
+import Footer from '../../components/Footer.astro';
+import { audit, guides, longDate } from '../../content';
+
+const guide = guides.find(({ slug }) => slug === 'craft-cms-graphql-flaw-december-2026')!;
+const { title, metaTitle, description, published, updated } = guide;
+
+const graphqlAdvisory = 'https://github.com/craftcms/cms/security/advisories/GHSA-vr5f-x4ch-vcpx';
+const installerAdvisory = 'https://github.com/craftcms/cms/security/advisories/GHSA-pcf5-h66c-9wxw';
+const octoberAdvisory = 'https://github.com/craftcms/cms/security/advisories/GHSA-mjj9-pjh4-r48g';
+const icoGuide = 'https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/';
+
+const versions = [
+  { version: 'Craft 5', risk: 'Before 5.12.6', fix: '5.12.6 or later' },
+  { version: 'Craft 4', risk: 'Before 4.18.10', fix: '4.18.10' },
+  { version: 'Craft 6 beta', risk: 'Before beta 4', fix: 'Beta 4 or later' },
+];
+
+const url = new URL(`/guides/${guide.slug}`, Astro.site).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: metaTitle,
+  description,
+  url,
+  mainEntityOfPage: url,
+  image: new URL('/share.png', Astro.site).href,
+  datePublished: published,
+  dateModified: updated ?? published,
+  author: { '@type': 'Person', name: 'Simon Davies', url: new URL('/#about', Astro.site).href },
+  publisher: { '@type': 'Organization', name: 'MODE Care', url: new URL('/', Astro.site).href },
+};
+---
+<Layout title={metaTitle} description={description} type="article">
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <Header />
+  <main>
+    <article>
+      <div class="wrap opening">
+        <div class="heading">
+          <h1>{title}</h1>
+          <p class="byline">By <a href="/#about">Simon Davies</a>, <time datetime={published}>{longDate(published)}</time>{updated && <Fragment>. Updated <time datetime={updated}>{longDate(updated)}</time></Fragment>}</p>
+        </div>
+        <div class="scene" aria-hidden="true">
+          <Scene of="open" />
+          <div class="who"><Inspector holding="torch" /></div>
+        </div>
+      </div>
+
+      <section class="answer on-dark">
+        <div class="wrap section split">
+          <h2>The short answer</h2>
+          <div class="text">
+            <p>You are at risk if your site runs Craft 4 before 4.18.10 or Craft 5 before 5.12.6, and its public GraphQL schema lets anyone read at least one section.</p>
+            <p>Update now. If you can't, turn off the public schema or block anonymous access to the GraphQL API.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="white">
+        <div class="wrap section split">
+          <h2>Who is affected</h2>
+          <div class="text">
+            <p>GraphQL is a way for other software to ask your website for its content. A mobile app might use it, or a separately built front end. Craft has it built in, and the <b>public schema</b> is the list of what anyone can ask for without logging in.</p>
+            <p>On 10 December 2026 Craft announced <a href={graphqlAdvisory}>a critical flaw</a> in it, known as CVE-2026-149920. Someone without an account can use it to read anything in the site's database, including scrambled passwords and access tokens. If the database is MySQL or MariaDB, they can change it too.</p>
+            <p>Your site is at risk only if <b>both</b> of these are true:</p>
+            <ul class="points">
+              <li>It runs one of the versions below.</li>
+              <li>The public schema is on, and can read at least one section. It's off unless someone turned it on.</li>
+            </ul>
+            <table>
+              <caption>Versions with the flaw</caption>
+              <thead><tr><th scope="col">Your version</th><th scope="col">At risk</th><th scope="col">Fixed in</th></tr></thead>
+              <tbody>{versions.map(({ version, risk, fix }) => <tr><th scope="row">{version}</th><td>{risk}</td><td>{fix}</td></tr>)}</tbody>
+            </table>
+            <p>Craft's announcement doesn't mention Craft 3. Craft 3 stopped getting security fixes in April 2024, so don't take that as a sign it's safe.</p>
+            <h3>The other flaw, from 22 December</h3>
+            <p>Craft also announced <a href={installerAdvisory}>a high-severity flaw in its installer</a>. If a Craft 5 site briefly loses its database connection, a stranger may be able to run the installer again and take the site over. It affects Craft 5 before 5.12.1, whether or not you use GraphQL, and the same update fixes it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sky">
+        <div class="wrap section split">
+          <h2>How to check your version</h2>
+          <div class="text">
+            <p>You need an admin login. If you don't have one, send this page to whoever looks after your site.</p>
+            <ol class="steps">
+              <li><h3>Find the version number</h3><p>Log in to the control panel and scroll to the bottom of the left-hand menu. It says "Craft CMS", then the version, such as 5.12.10. Compare the last number as a whole: 5.12.10 is newer than 5.12.6.</p></li>
+              <li><h3>Look for GraphQL in the same menu</h3><p>If you're an admin and it isn't there, GraphQL is switched off and this flaw can't be used on your site.</p></li>
+              <li><h3>Open GraphQL, Schemas, then Public Schema</h3><p>See whether "Enabled" is on, and whether any sections are ticked. If it's on, at least one section is ticked and your version is in the table above, you're at risk.</p></li>
+            </ol>
+            <p>If you can see GraphQL but not Schemas, settings are locked on the live site. That's good practice, but you'll need your developer to check the public schema.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap section split">
+          <h2>What to do today</h2>
+          <div class="text">
+            <h3>Update Craft</h3>
+            <p>Go to the newest version, not just the one that fixes this flaw. On 31 December 2026 that's 5.12.10 for Craft 5 and 4.18.10 for Craft 4. Craft 5.12.9, released on 30 December, fixed another critical flaw that Craft hasn't published details of yet.</p>
+            <p>Do it even if your public schema is off. Take a backup first.</p>
+            <h3>If you can't update today</h3>
+            <p>Turn off the public schema, or have your developer block anonymous access to the GraphQL API. Check what uses it first: an app or front end that relies on it will stop getting content. This only covers the GraphQL flaw, so still update as soon as you can.</p>
+            <p>Craft says it will publish more details by 4 January 2027. Those help attackers as well as developers, so aim to finish before then.</p>
+            <div class="message">
+              <h3>A message to send your developer</h3>
+              <blockquote>
+                <p>Please check our site for CVE-2026-149920 (GHSA-vr5f-x4ch-vcpx), an unauthenticated SQL injection through Craft's GraphQL API.</p>
+                <p>Can you tell me which Craft version is live, whether the public GraphQL schema has been enabled, and when we were updated to 5.12.6 or 4.18.10?</p>
+                <p>If we're behind, please update to the latest release today. If that isn't possible, disable the public schema, or set <code>enableGql</code> to <code>false</code> if nothing uses GraphQL. If you block it at the server instead, cover <code>actions/graphql/api</code>, <code>?action=graphql/api</code> and any custom route.</p>
+                <p>Please keep the server logs from 10 December onwards, and earlier if we have them.</p>
+              </blockquote>
+            </div>
+            <h3>If you're on Craft 4</h3>
+            <p>Craft 4's security support ended on 30 April 2026. It got a fix this time, but don't count on the next one. Plan the move to Craft 5.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="white">
+        <div class="wrap section split">
+          <h2>What to do if you were exposed</h2>
+          <div class="text">
+            <p>You were exposed if the public schema was on while the site ran an affected version. That doesn't mean anyone got in. We found no confirmed reports of this flaw being used in attacks, as of 31 December 2026. But updating only closes the hole. It doesn't tell you whether someone used it first.</p>
+            <ol class="steps">
+              <li><h3>Keep the logs</h3><p>Save the server and Craft logs before they're overwritten. Many hosts delete them after a few days or weeks.</p></li>
+              <li><h3>Look for requests you can't explain</h3><p>Ask your developer to look for GraphQL requests from addresses you don't recognise. Logs often leave out what was asked for, so finding nothing isn't proof.</p></li>
+              <li><h3>Check users and content</h3><p>Look for admin users nobody can vouch for, and for pages that have changed without explanation.</p></li>
+              <li><h3>Change what could have been read</h3><p>If you find anything suspicious, or can't rule it out, reset every user's password and replace the GraphQL tokens. Do the same for any keys or passwords stored in the database, such as in plugin settings.</p></li>
+              <li><h3>Think about personal data</h3><p>If people's details were probably taken, you may have to tell the ICO within 72 hours of finding out. Read <a href={icoGuide}>the ICO's guide to data breaches</a>, and check what your insurer requires. This isn't legal advice.</p></li>
+            </ol>
+            <p>If your site last had an update before late October, it may also have been open to <a href={octoberAdvisory}>an earlier GraphQL flaw</a>, fixed in 5.11.2 and 4.18.9. Check the logs back to then.</p>
+            <p>If you've found something, treat the site as hacked. See <a href="/hacked-craft-cms">what to do first with a hacked Craft site</a>.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <section class="checked on-dark" id="book">
+      <div class="wrap section split">
+        <div class="text">
+          <h2>Get it checked</h2>
+          <p>Not sure where you stand? Ask for a free 15-minute call and we'll help you work out whether you were at risk.</p>
+          <p>For a full check, the <a href="/#audit">£{audit.price} security audit</a> covers your Craft version, settings, users, server, backups and signs of a break-in. You get a plain-English report in 5 working days.</p>
+          <p>Already seeing something wrong? <a href="/hacked-craft-cms">Get urgent help</a>.</p>
+        </div>
+        <EnquiryForm id="guide-form" full />
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .opening { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 32px clamp(32px, 6vw, 96px); padding-top: 22px; }
+  .heading { padding-bottom: clamp(40px, 5vw, 72px); }
+  h1 { max-width: 11em; font-size: clamp(42px, 5.6vw, 80px); line-height: 0.98; letter-spacing: -0.02em; }
+  .byline { margin-top: 24px; font-weight: 600; }
+  /* The window's sill and his boots rest on the next region. Marigold boots and torch wouldn't show here. */
+  .scene { position: relative; align-self: end; width: min(100%, 340px); justify-self: end; }
+  .who { --coat: #e6f1f5; --boot: var(--navy); position: absolute; bottom: 0; left: -40%; width: 44%; transform: translateY(2.6%); }
+  .who :global(.prop) { fill: var(--vermilion); }
+
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(32px, 6vw, 96px); align-items: start; }
+  .white { background: var(--white); }
+  .sky { background: var(--sky); }
+  .answer, .checked { background: var(--navy); color: var(--white); }
+
+  .text { display: grid; gap: 18px; font-size: 19px; }
+  .text > * { min-width: 0; }
+  .text > h3 { margin-top: 22px; font-size: 28px; }
+  .text > h3:first-child { margin-top: 0; }
+  .text b { font-weight: 600; }
+  .answer .section { padding-block: clamp(48px, 6vw, 88px); }
+  .answer .text { font: clamp(22px, 2.1vw, 30px)/1.3 var(--display); }
+  .answer p { max-width: 30em; }
+
+  .points { display: grid; gap: 10px; max-width: 65ch; padding-left: 1.2em; list-style: square; }
+  .points li::marker { color: var(--vermilion); }
+
+  table { width: 100%; margin-block: 14px; border-collapse: collapse; text-align: left; }
+  caption { padding-bottom: 10px; font: 24px/1.15 var(--display); text-align: left; }
+  thead { background: var(--navy); color: var(--white); }
+  th { font-weight: 600; }
+  th, td { padding: 12px 16px; }
+  tbody tr:nth-child(odd) { background: #e6f1f5; }
+
+  .steps { display: grid; gap: 26px; margin-block: 10px; counter-reset: step; }
+  .steps li { position: relative; padding-left: 60px; counter-increment: step; }
+  .steps li::before { content: counter(step); position: absolute; top: -3px; left: 0; color: var(--vermilion); font: 44px/1 var(--display); }
+  .sky .steps li::before { color: var(--navy); }
+  .steps p { margin-top: 4px; }
+
+  .message { margin-block: 22px 6px; padding: clamp(22px, 2.6vw, 36px); background: var(--white); }
+  .message blockquote { display: grid; gap: 14px; margin-top: 14px; }
+  code { padding: 1px 5px; background: #e6f1f5; font-size: 0.88em; white-space: nowrap; }
+
+  .checked .text { font-size: 21px; }
+  .checked p { max-width: 28em; }
+
+  @media (max-width: 900px) {
+    .split { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .opening { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 6px; }
+    .heading { padding-bottom: 28px; }
+    h1 { font-size: clamp(30px, 9.4vw, 54px); }
+    .scene { width: 150px; margin-right: 8px; }
+    .text { font-size: 18px; }
+    th, td { padding: 10px; }
+    .steps li { padding-left: 44px; }
+    .steps li::before { font-size: 36px; }
+  }
+</style>

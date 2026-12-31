@@ -1,0 +1,86 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Scene from '../../components/Scene.astro';
+import Footer from '../../components/Footer.astro';
+import { guides, longDate } from '../../content';
+---
+<Layout
+  title="Craft CMS Security Guides in Plain English | MODE Care"
+  description="Plain-English guides to Craft CMS security for the people who run the site. What each problem means, how to check yours and what to do about it."
+>
+  <div class="page">
+    <Header />
+    <main>
+      <div class="wrap opening">
+        <h1>Craft CMS security, in plain English</h1>
+        <p class="lead">Guides for people who run a Craft site but don't write the code. Each one says who is affected, how to check and what to do.</p>
+      </div>
+
+      <section class="guides">
+        <ul class="wrap">
+          {guides.map(({ slug, title, summary, published, updated }) => (
+            <li>
+              <div class="scene"><Scene of="open" /></div>
+              <div>
+                <h2><a href={`/guides/${slug}`}>{title}</a></h2>
+                <p class="summary">{summary}</p>
+                <p class="date">{updated
+                  ? <Fragment>Updated <time datetime={updated}>{longDate(updated)}</time></Fragment>
+                  : <time datetime={published}>{longDate(published)}</time>}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="hacked on-dark">
+        <div class="wrap">
+          <h2>Think your site has been hacked?</h2>
+          <p>See <a href="/hacked-craft-cms">the signs to look for and what to do first</a>.</p>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  /* The list grows to meet the footer, so no marigold shows below it */
+  .page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+  main, .guides { flex: 1; display: flex; flex-direction: column; }
+
+  .opening {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px clamp(32px, 6vw, 96px);
+    align-items: end;
+    padding-block: 22px clamp(40px, 5vw, 72px);
+  }
+  h1 { max-width: 9em; font-size: clamp(44px, 6.1vw, 88px); line-height: 0.98; letter-spacing: -0.02em; }
+  .lead { font-size: 20px; line-height: 1.4; }
+
+  .guides { background: var(--white); }
+  ul { display: grid; gap: clamp(48px, 6vw, 80px); padding-block: clamp(48px, 6vw, 88px); }
+  li { display: grid; grid-template-columns: clamp(150px, 19vw, 260px) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .scene { padding: 24px; background: var(--marigold); }
+  .guides h2 { max-width: 16em; font-size: clamp(30px, 3.4vw, 48px); }
+  h2 a { text-decoration: none; }
+  h2 a:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 0.14em; }
+  .summary { max-width: 34em; margin-top: 16px; font-size: 20px; }
+  .date { margin-top: 12px; font-weight: 600; font-size: 17px; }
+
+  .hacked { background: var(--navy); color: var(--white); }
+  .hacked .wrap { display: flex; flex-wrap: wrap; gap: 8px 48px; align-items: baseline; justify-content: space-between; padding-block: clamp(36px, 4vw, 56px); }
+  .hacked h2 { font-size: clamp(28px, 2.6vw, 38px); }
+  .hacked p { font-size: 20px; }
+
+  @media (max-width: 900px) { .opening { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .opening { padding-top: 6px; }
+    h1 { font-size: clamp(30px, 9.4vw, 42px); }
+    li { grid-template-columns: 1fr; gap: 24px; }
+    .scene { width: 150px; }
+    .guides h2 { font-size: 28px; }
+  }
+</style>
