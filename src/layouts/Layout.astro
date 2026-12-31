@@ -8,9 +8,10 @@ interface Props {
   description: string;
   /** For pages with no address of their own, such as the 404 */
   noindex?: boolean;
+  type?: 'website' | 'article';
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, type = 'website' } = Astro.props;
 // Built files are named index.html and so on, but Cloudflare Pages serves them without that
 const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
 const shareImage = new URL('/share.png', Astro.site).href;
@@ -33,7 +34,7 @@ const shareImage = new URL('/share.png', Astro.site).href;
         <meta name="twitter:card" content="summary_large_image" />
       </Fragment>
     )}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content="MODE Care" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

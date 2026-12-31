@@ -23,6 +23,35 @@ export const emergency: {
   startingPrice: 195,
 };
 
+export interface Guide {
+  slug: string;
+  /** The page heading, also shown in the list of guides */
+  title: string;
+  /** For search results */
+  metaTitle: string;
+  description: string;
+  /** Shown in the list of guides */
+  summary: string;
+  /** Dates as YYYY-MM-DD. Set `updated` when the advice changes. */
+  published: string;
+  updated?: string;
+}
+
+/** Newest first. Each one has a page of the same name in src/pages/guides */
+export const guides: Guide[] = [
+  {
+    slug: 'craft-cms-graphql-flaw-december-2026',
+    title: 'Craft CMS GraphQL flaw, December 2026: are you affected?',
+    metaTitle: 'Craft CMS GraphQL Flaw, December 2026: Are You Affected?',
+    description: 'A critical Craft CMS flaw lets strangers read your database through a public GraphQL API. How to check your site in plain English, and what to do today.',
+    summary: 'A critical flaw lets someone without a login read your database, and sometimes change it. How to tell if your site is at risk, and what to do today.',
+    published: '2026-12-31',
+  },
+];
+
+export const longDate = (date: string) =>
+  new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 export type Rating = 'red' | 'amber' | 'green';
 
 export interface Check {
